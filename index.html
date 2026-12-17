@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="sky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOJTAB PRO | سوپراپ آموزشی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--glass:rgba(255,255,255,.58);--hi:rgba(255,255,255,.9);--lo:rgba(255,255,255,.36);--txt:#0c2235;--muted:#49657d;--line:rgba(255,255,255,.85);--a:#0284c7;--b:#7c3aed;--c:#059669;--d:#ec4899;--e:#f59e0b;--shadow:0 22px 50px rgba(15,37,55,.12)}
+[data-theme="dark"]{--glass:rgba(20,32,58,.68);--hi:rgba(34,50,86,.9);--lo:rgba(12,20,38,.52);--txt:#f1f5f9;--muted:#9fb0c3;--line:rgba(255,255,255,.18);--a:#38bdf8;--b:#a78bfa;--c:#34d399;--d:#f472b6;--shadow:0 22px 50px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Vazirmatn,system-ui,Tahoma,sans-serif;color:var(--txt);line-height:1.7;padding-bottom:100px;background:linear-gradient(135deg,#bfe9ff,#e9e1ff 48%,#c8f7df);background-size:cover;background-position:center;background-attachment:fixed}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1400px;margin:auto;padding:0 14px;position:relative;z-index:1}
+.panel{background:var(--glass);backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.card{background:var(--lo);border:1px solid var(--line);border-radius:20px;padding:15px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1050px){.g4,.g3{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr!important}.side-vert{display:none!important}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}.hnav{display:none!important}.hero-title{font-size:1.85rem!important}}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:14px;border:1px solid var(--line);background:var(--hi);font-weight:800;font-size:.86rem;cursor:pointer;text-decoration:none;transition:.18s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}.btn-p{background:linear-gradient(125deg,var(--a),var(--b));color:#fff;border-color:transparent}.btn-g{background:linear-gradient(125deg,var(--c),var(--a));color:#fff;border-color:transparent}.btn-r{background:linear-gradient(125deg,var(--d),var(--b));color:#fff;border-color:transparent}.btn-a{background:linear-gradient(125deg,var(--e),#ea580c);color:#fff;border-color:transparent}.btn-danger{background:rgba(239,68,68,.14);color:#dc2626}.btn.active{background:linear-gradient(125deg,var(--a),var(--b));color:#fff}.btn-sm{padding:6px 11px;font-size:.79rem;border-radius:11px}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.inp{width:100%;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--hi);outline:none;margin:5px 0;font-size:.9rem}.inp:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(2,132,199,.22)}
+.chip{display:inline-flex;padding:3px 11px;border-radius:999px;background:var(--hi);border:1px solid var(--line);font-size:.75rem;font-weight:800;color:var(--muted)}
+.out{background:var(--lo);border:1px solid var(--line);border-radius:15px;padding:11px 13px;margin-top:9px;font-size:.85rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.muted{color:var(--muted)}.bold{font-weight:800}.black{font-weight:900}.center{text-align:center}.hide{display:none!important}.mt{margin-top:11px}.mb{margin-bottom:11px}.sm{font-size:.85rem}.xs{font-size:.76rem}.w100{width:100%}
+header.top{position:sticky;top:0;z-index:60;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--line);padding:10px 0;box-shadow:0 10px 30px rgba(15,37,55,.06)}
+.brand{font-weight:900;font-size:1.3rem;cursor:pointer;background:linear-gradient(120deg,var(--a),var(--b),var(--d),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hnav{display:flex;gap:5px;overflow-x:auto;padding-top:9px}.hnav .btn{white-space:nowrap}
+.layout{display:grid;grid-template-columns:238px 1fr;gap:16px;align-items:start;padding-top:17px}
+.side-vert{position:sticky;top:130px;display:flex;flex-direction:column;gap:6px}.side-vert .btn{justify-content:flex-start}
+.drawer-bd{position:fixed;inset:0;background:rgba(15,23,42,.42);backdrop-filter:blur(5px);z-index:90;opacity:0;pointer-events:none;transition:.2s}.drawer-bd.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(325px,88vw);z-index:95;background:var(--hi);backdrop-filter:blur(26px);border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:6px;transform:translateX(106%);transition:.25s;overflow-y:auto}.drawer.open{transform:none}
+.dock{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:60;width:min(96vw,780px);background:var(--hi);backdrop-filter:blur(24px);border:1px solid var(--line);border-radius:23px;padding:6px;display:flex;justify-content:space-around;overflow-x:auto;box-shadow:var(--shadow)}
+.dock-btn{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:6px 8px;border:0;background:transparent;border-radius:16px;color:var(--muted);font-size:.71rem;font-weight:800;cursor:pointer}.dock-btn.active{background:linear-gradient(135deg,rgba(2,132,199,.18),rgba(124,58,237,.18));color:var(--a)}
+.page{display:none;animation:in .22s ease}.page.active{display:block}@keyframes in{from{opacity:0;transform:translateY(7px)}to{opacity:1}}
+.hero{position:relative;overflow:hidden;border-radius:32px;padding:34px 26px;border:1.5px solid var(--line);box-shadow:var(--shadow);background:linear-gradient(125deg,rgba(2,132,199,.88),rgba(124,58,237,.82) 48%,rgba(236,72,153,.78) 78%,rgba(245,158,11,.82));color:#fff;margin-bottom:16px}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.22);filter:blur(10px);top:-190px;left:-120px}
+.hero::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.18);bottom:-170px;right:8%}
+.hero-title{font-size:clamp(2rem,5vw,3.3rem);line-height:1.25;margin:8px 0;font-weight:900;position:relative;z-index:1}
+.hero p{position:relative;z-index:1;max-width:720px;color:rgba(255,255,255,.92)}
+.hero .row{position:relative;z-index:1}
+.hero .btn{background:rgba(255,255,255,.92);color:#17324a;border-color:transparent}
+.hero .btn-p{background:#0f2538;color:#fff}
+.stat-num{font-size:1.55rem;font-weight:900}
+.bento{cursor:pointer;transition:.2s;overflow:hidden;position:relative}
+.bento:hover{transform:translateY(-4px)}
+.bento::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--a),var(--b),var(--d))}
+.grad1{background:linear-gradient(135deg,#0ea5e9,#6366f1)}.grad2{background:linear-gradient(135deg,#ec4899,#f59e0b)}.grad3{background:linear-gradient(135deg,#10b981,#0284c7)}.grad4{background:linear-gradient(135deg,#8b5cf6,#ec4899)}
+.iconbox{width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:#fff;margin-bottom:10px;box-shadow:0 12px 24px rgba(0,0,0,.15)}
+video.vid{width:100%;height:285px;object-fit:cover;background:#0f172a;border-radius:17px;border:1px solid var(--line)}
+.meter{height:15px;border-radius:99px;background:var(--lo);border:1px solid var(--line);overflow:hidden}.meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--e),var(--d));transition:width .08s}
+.bar{height:11px;border-radius:99px;background:var(--lo);border:1px solid var(--line);overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b))}
+table{width:100%;border-collapse:collapse;font-size:.83rem;min-width:760px}th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:right;vertical-align:top}th{color:var(--a)}
+.chat{height:205px;overflow:auto;background:var(--lo);border:1px solid var(--line);border-radius:15px;padding:10px;display:flex;flex-direction:column;gap:7px}.msg{max-width:87%;background:var(--hi);border:1px solid var(--line);padding:7px 11px;border-radius:13px;font-size:.83rem}.mine{align-self:flex-end}
+.toast-stack{position:fixed;top:76px;left:14px;z-index:140;display:flex;flex-direction:column;gap:8px;max-width:330px}.toast{background:var(--hi);border:1px solid var(--line);padding:11px 15px;border-radius:15px;font-weight:800;font-size:.83rem;box-shadow:var(--shadow)}
+canvas.wb{width:100%;height:auto;background:#fff;border-radius:15px;border:1px solid var(--line);touch-action:none}
+.lesson{display:flex;gap:9px;align-items:center;background:var(--lo);border:1px solid var(--line);border-radius:13px;padding:9px 11px}
+.swatch{height:64px;border-radius:16px;border:3px solid transparent;cursor:pointer;color:#fff;display:flex;align-items:flex-end;padding:8px;font-weight:900;font-size:.8rem;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.swatch.sel{border-color:var(--a);box-shadow:0 0 0 3px rgba(2,132,199,.25)}
+details{background:var(--lo);border:1px solid var(--line);border-radius:16px;padding:11px 13px;margin-top:10px}summary{cursor:pointer;font-weight:900}
+.badge{display:inline-flex;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:900}
+.b-admin{background:#7c3aed;color:#fff}.b-stu{background:#059669;color:#fff}.b-teach{background:#f59e0b;color:#fff}
+input[type=range]{accent-color:var(--a)}
+
+/* MOJTAB desktop + classic iPhone + DJ additions */
+#appleDesk{background:linear-gradient(145deg,#111827,#273449 55%,#0b1220);color:#eef5ff;border-radius:26px;padding:18px;box-shadow:0 18px 45px #0f172a55}
+.desk-screen{min-height:260px;border:8px solid #111;border-radius:18px;background:radial-gradient(circle at 30% 20%,#2563eb,#111827 65%);padding:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-content:start}
+.desk-icon,.ios-icon{border:0;color:white;background:transparent;text-align:center;cursor:pointer;font-weight:800}.desk-icon span,.ios-icon span{display:grid;place-items:center;margin:auto auto 5px;width:48px;height:48px;border-radius:13px;background:linear-gradient(145deg,#60a5fa,#3730a3);font-size:25px;box-shadow:inset 0 1px 2px #fff8,0 5px 12px #0005}.desk-dock{display:flex;justify-content:center;gap:12px;padding:12px;flex-wrap:wrap}.desk-hardware{margin:0 auto;width:92%;height:18px;border-radius:0 0 24px 24px;background:linear-gradient(#b8c2d1,#4b5563);box-shadow:0 12px 20px #0005}
+.laptop-keys{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;padding:12px;background:linear-gradient(145deg,#64748b,#334155);border-radius:12px;margin:12px auto;max-width:680px}.laptop-keys span{height:25px;border-radius:5px;background:linear-gradient(#e2e8f0,#94a3b8);box-shadow:0 2px 3px #0006;color:#334155;font-size:10px;display:grid;place-items:center}.laptop-trackpad{width:34%;height:55px;border:2px solid #94a3b8;border-radius:8px;margin:0 auto 10px}.mouse-shape{width:52px;height:76px;border-radius:50% 50% 44% 44%;background:linear-gradient(90deg,#cbd5e1,#64748b);border:2px solid #475569;margin:10px auto;position:relative}.mouse-shape:before{content:'';position:absolute;left:50%;top:0;height:22px;border-left:2px solid #475569}
+.iphone-shell{width:min(310px,88vw);margin:10px auto;padding:13px 12px 17px;border-radius:42px;background:linear-gradient(110deg,#090909,#454545 12%,#090909 23%,#151515 80%,#555);box-shadow:0 22px 40px #0007;border:2px solid #777}.iphone-bezel{background:#050505;border-radius:30px;padding:12px 10px 9px}.iphone-speaker{width:55px;height:6px;border-radius:8px;background:#343434;margin:0 auto 8px}.iphone-camera{width:7px;height:7px;border-radius:50%;background:#172554;margin:0 auto 5px;box-shadow:0 0 0 2px #222}.iphone-status{font:700 10px Arial;color:#fff;display:flex;justify-content:space-between;padding:3px 4px}.iphone-wall{min-height:440px;padding:12px 7px 8px;background:radial-gradient(circle at 20% 12%,#fb923c,#7f1d1d 32%,#09090b 70%);display:flex;flex-direction:column;justify-content:space-between}.iphone-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px 7px}.ios-icon span{width:48px;height:48px;border-radius:12px;background:linear-gradient(145deg,#fff,#64748b);color:#172033;font-size:26px;text-shadow:0 1px #fff}.ios-icon small{font:700 9px Arial;text-shadow:0 1px 3px #000;display:block}.iphone-dock{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#ffffff30;border-radius:12px;padding:7px 3px}.iphone-dock .ios-icon span{background:linear-gradient(145deg,#86efac,#15803d)}.iphone-home{width:49px;height:49px;border-radius:50%;border:3px solid #444;background:radial-gradient(circle,#111 45%,#555 70%,#090909 74%);margin:10px auto 0;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 0 4px #aaa}.iphone-home i{width:16px;height:16px;border:2px solid #aaa;border-radius:5px}.ios-appview{min-height:400px;background:#f8fafc;color:#172033;border-radius:8px;padding:16px;display:none}.ios-appview.active{display:block}.ios-wallpaper{height:92px;border-radius:14px;cursor:pointer;border:2px solid #fff;box-shadow:0 3px 10px #0002}.wall-blue{background:radial-gradient(ellipse at 60% 20%,#60a5fa,#172554 60%,#020617)}.wall-purple{background:radial-gradient(ellipse at 50% 40%,#c4b5fd,#4c1d95 55%,#09090b)}.wall-orange{background:repeating-linear-gradient(0deg,#070707,#070707 26px,#f97316 28px,#070707 44px)}.wall-red{background:radial-gradient(circle at 30% 20%,#f97316,#7f1d1d 40%,#020617)}
+#controlOverlay{position:fixed;inset:0;z-index:5000;background:rgba(5,10,20,.62);backdrop-filter:blur(18px);display:none;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 18px) 14px 20px}#controlOverlay.open{display:flex}.control-panel{width:min(560px,100%);border-radius:30px;background:linear-gradient(145deg,#334155eF,#0f172aee);color:#fff;padding:18px;box-shadow:0 20px 70px #0008}.control-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.control-tile{background:#ffffff20;border:1px solid #ffffff25;border-radius:19px;padding:15px;min-height:76px;color:white;text-align:center;cursor:pointer}.control-tile.on{background:#2563eb}.control-sliders{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.control-sliders label{background:#ffffff18;padding:12px;border-radius:16px;font-size:12px}.control-sliders input{width:100%}
+#dynamicIsland{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:1200;background:#030303;color:#fff;border-radius:24px;padding:7px 16px;min-width:132px;max-width:70vw;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 3px 15px #0005;border:1px solid #343434;font:700 11px Arial;pointer-events:none}#dynamicIsland .island-dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
+.dj-deck{background:linear-gradient(145deg,#050505,#202124);border:1px solid #555;border-radius:24px;padding:14px;color:#fff;box-shadow:0 14px 30px #0005}.dj-eq{height:70px;border-radius:12px;background:repeating-linear-gradient(90deg,#06b6d4 0 4px,transparent 4px 9px),linear-gradient(#111,#222);filter:drop-shadow(0 0 8px #22d3ee);margin-bottom:12px}.dj-decks{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dj-platter{width:min(100%,145px);aspect-ratio:1;border-radius:50%;margin:8px auto;background:repeating-radial-gradient(circle,#111 0 4px,#333 5px 7px);border:8px solid #555;box-shadow:inset 0 0 0 3px #111,0 0 15px #000}.dj-platter.spin{animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.dj-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.dj-pad button{padding:10px 2px;border:0;border-radius:8px;background:linear-gradient(145deg,#2563eb,#7c3aed);color:white;font-weight:800}.dj-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+@media(max-width:600px){.desk-screen{grid-template-columns:repeat(3,1fr)}.laptop-keys{gap:2px;padding:6px}.laptop-keys span{height:19px;font-size:8px}.iphone-wall{min-height:410px}.control-panel{padding:14px}}
+
+
+/* V3 device lab */
+.device-block{margin-top:18px!important;padding:clamp(16px,3vw,30px)!important}
+.iphone-stage{display:flex;justify-content:center;perspective:1200px;padding:20px 0}
+.iphone-shell{width:min(390px,88vw);height:790px;position:relative;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.8,.2,1);padding:0;border-radius:52px}
+.iphone-shell.flipped{transform:rotateY(180deg)}
+.iphone-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:52px;overflow:hidden}
+.iphone-front{padding:14px;background:linear-gradient(110deg,#090909,#555 12%,#090909 23%,#151515 80%,#777);border:3px solid #8b8b8b;box-shadow:0 28px 55px #0007}
+.iphone-front .iphone-bezel{height:100%;border-radius:39px;padding:18px 13px 10px;display:flex;flex-direction:column}
+.iphone-front .iphone-wall{flex:1;min-height:0;padding:17px 9px 10px;border-radius:5px}
+.iphone-front .iphone-grid{grid-template-columns:repeat(4,1fr);gap:20px 9px}
+.iphone-front .ios-icon span{width:62px;height:62px;border-radius:14px;font-size:32px}
+.iphone-front .ios-icon small{font-size:10px}
+.iphone-front .iphone-home{width:66px;height:66px;flex-shrink:0;margin:13px auto 0}
+.iphone-front .iphone-home i{width:22px;height:22px;border-radius:6px}
+.iphone-back{transform:rotateY(180deg);background:linear-gradient(110deg,#050505,#30343a 22%,#08090b 55%,#555);border:3px solid #777;box-shadow:inset 0 0 30px #ffffff18}
+.iphone-back-camera{position:absolute;top:30px;left:34px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9ca3af 0 8%,#111827 25%,#020617 55%,#64748b 67%,#050505 72%);box-shadow:0 0 0 5px #111}
+.iphone-back-camera:after{content:'';position:absolute;right:-33px;top:12px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle,#fff7c2,#b45309 65%,#222)}
+.iphone-apple{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);font-size:82px;color:#aeb4be;text-shadow:0 2px 6px #000}
+.iphone-back-mark{position:absolute;bottom:100px;left:0;right:0;text-align:center;color:#8e96a3;font:700 26px Arial;letter-spacing:1px}
+.iphone-back-mark small{font-size:10px;letter-spacing:0}
+.device-store{margin-top:18px;padding:16px;border-radius:20px;background:var(--lo);border:1px solid var(--line)}
+.store-app{background:var(--hi);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.store-app button{margin-top:8px;width:100%}
+.laptop-wrap{max-width:1120px;margin:20px auto 8px;perspective:1300px;transition:opacity .3s}
+.laptop-lid{transform-origin:bottom center;transition:transform .7s ease,opacity .4s;transform:rotateX(0deg);background:#111827;border:12px solid #111;border-bottom:5px solid #555;border-radius:24px 24px 8px 8px;padding:9px;box-shadow:0 15px 28px #0005}
+.laptop-lid #appleDesk{border-radius:10px;min-height:460px}
+.laptop-lid .desk-screen{min-height:280px;position:relative;cursor:crosshair}
+.laptop-base{background:linear-gradient(145deg,#cbd5e1,#64748b 55%,#334155);padding:12px 18px 18px;border-radius:5px 5px 32px 32px;box-shadow:0 25px 35px #0005;transform-origin:top center}
+.laptop-keys{max-width:100%;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;background:transparent;padding:4px;margin:0 auto 12px}
+.laptop-keys button{min-width:0;height:35px;border:1px solid #64748b;border-radius:6px;background:linear-gradient(#f8fafc,#94a3b8);color:#1e293b;font-size:11px;font-weight:800;box-shadow:0 3px 0 #475569;cursor:pointer}
+.laptop-keys button:active{transform:translateY(2px);box-shadow:0 1px 0 #475569}
+.laptop-bottom{display:flex;align-items:center;justify-content:center;gap:50px}
+.laptop-trackpad{width:34%;height:90px;background:linear-gradient(145deg,#aeb8c7,#64748b);border:2px solid #475569;border-radius:12px;margin:0;cursor:crosshair}
+.mouse-shape{width:60px;height:90px;margin:0;cursor:pointer;box-shadow:inset 0 0 0 2px #ffffff40,0 5px 10px #0004}
+.mouse-shape:after{content:'';position:absolute;top:0;left:50%;height:27px;border-left:2px solid #475569}
+.laptop-wrap.closed .laptop-lid{transform:rotateX(-88deg);opacity:.2;pointer-events:none}
+.laptop-wrap.closed .laptop-base{filter:brightness(.7)}
+.desk-pointer{position:absolute;width:15px;height:20px;background:#fff;clip-path:polygon(0 0,0 100%,28% 72%,48% 100%,62% 92%,43% 65%,82% 65%);filter:drop-shadow(1px 2px 2px #000);left:50%;top:50%;pointer-events:none;z-index:10}
+@media(max-width:650px){.iphone-shell{height:700px}.iphone-front .iphone-grid{gap:15px 4px}.iphone-front .ios-icon span{width:52px;height:52px;font-size:27px}.laptop-keys button{height:25px;font-size:8px}.laptop-lid #appleDesk{min-height:400px}.laptop-bottom{gap:15px}.laptop-trackpad{height:65px}}
+
+
+/* Device workspaces: phone and laptop are independent views */
+.device-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
+.device-tabs .btn{min-width:145px}
+.device-block{display:none}
+.device-block.device-active{display:block}
+#laptopWrap.closed .laptop-lid{transform:rotateX(-90deg);opacity:0;visibility:hidden;pointer-events:none;max-height:0;overflow:hidden;padding:0;border:0;margin:0;box-shadow:none}
+#laptopWrap .laptop-lid{max-height:1100px;overflow:hidden;transition:transform .45s ease,opacity .3s ease,max-height .45s ease}
+.iphone-home{position:relative;z-index:5;width:72px!important;height:72px!important;border:4px solid #555!important;background:radial-gradient(circle at 42% 35%,#242424 0 42%,#050505 58%,#777 68%,#111 76%)!important;box-shadow:0 0 0 2px #111,inset 0 2px 7px #aaa,0 5px 9px #0009!important;touch-action:manipulation}
+.iphone-home i{width:24px!important;height:24px!important;border:2px solid #aeb4be!important;border-radius:7px!important;box-shadow:inset 0 0 2px #fff}
+.laptop-keys button{touch-action:manipulation;user-select:none}
+.laptop-trackpad{touch-action:none;position:relative}
+.mouse-shape{cursor:pointer;touch-action:manipulation}
+.desk-pointer{pointer-events:none;z-index:30}
+@media(max-width:650px){.iphone-home{width:64px!important;height:64px!important}.device-tabs .btn{flex:1}}
+
+</style>
+</head>
+<body>
+<div id="drawerBd" class="drawer-bd"></div>
+<aside id="drawer" class="drawer">
+  <div class="between mb"><b>✦ منوی MOJTAB PRO</b><button class="btn btn-sm btn-danger" id="closeDrawer">✖</button></div>
+  <button class="btn" data-nav="home">🏠 صفحه اصلی</button>
+  <button class="btn" data-nav="classroom">🎓 کلاس آنلاین ارتقایافته</button>
+  <button class="btn" data-nav="languages">🌍 آموزش زبان و ترم‌ها</button>
+  <button class="btn" data-nav="panel">👤 پنل من / مدیریت</button>
+  <button class="btn" data-nav="tools">✨ ابزارها و تمرکز</button>
+  <button class="btn" data-nav="academy">📐 آکادمی پایه</button>
+  <button class="btn" data-nav="market">🛍 مارکت من</button>
+  <button class="btn" data-nav="devices">📱 آیفون و لپ‌تاپ</button>
+  <button class="btn" data-nav="djstudio">🎛 دیجی استودیو</button>
+  <div class="out xs">نقش شما: <b id="drawerRole">مهمان</b><br>مدیر و مالک سایت فقط «مجتمع محمدی» است؛ دیگران پنل دانش‌آموز/کاربر دارند.</div>
+</aside>
+
+<header class="top"><div class="wrap">
+  <div class="between">
+    <div class="row">
+      <button class="btn" id="hamBtn">☰</button>
+      <div class="brand" data-nav="home">✦ MOJTAB PRO ✦</div>
+      <span class="chip"><span id="clock">--:--:--</span> • <span id="dateTxt">...</span></span>
+    </div>
+    <div class="row">
+      <button class="btn btn-sm" id="themeBtn">🌓 تم روشن/تیره</button>
+      <button class="btn btn-sm btn-p" data-nav="panel" id="userBtn">👤 ورود / پنل من</button>
+    </div>
+  </div>
+  <nav class="hnav">
+    <button class="btn btn-sm" data-nav="home">🏠 خانه</button>
+    <button class="btn btn-sm" data-nav="classroom">🎓 کلاس آنلاین</button>
+    <button class="btn btn-sm" data-nav="languages">🌍 زبان</button>
+    <button class="btn btn-sm" data-nav="panel">👤 پنل کاربری و مدیریت</button>
+    <button class="btn btn-sm" data-nav="tools">✨ ابزارها</button>
+    <button class="btn btn-sm" data-nav="academy">📐 آکادمی</button>
+    <button class="btn btn-sm" data-nav="market">🛍 مارکت</button>
+    <button class="btn btn-sm" data-nav="devices">📱 دستگاه‌ها</button>
+    <button class="btn btn-sm" data-nav="djstudio">🎛 دیجی</button>
+  </nav>
+</div></header>
+
+<div class="wrap layout">
+  <aside class="side-vert panel">
+    <b class="mb">🧭 منوی عمودی</b>
+    <button class="btn" data-nav="home">🏠 صفحه اصلی</button>
+    <button class="btn" data-nav="classroom">🎓 کلاس آنلاین</button>
+    <button class="btn" data-nav="languages">🌍 آموزش زبان</button>
+    <button class="btn" data-nav="panel">👤 پنل من</button>
+    <button class="btn" data-nav="tools">✨ ابزارها و تمرکز</button>
+    <button class="btn" data-nav="academy">📐 آکادمی پایه</button>
+    <button class="btn" data-nav="market">🛍 مارکت من</button>
+  <button class="btn" data-nav="devices">📱 آیفون و لپ‌تاپ</button>
+  <button class="btn" data-nav="djstudio">🎛 دیجی استودیو</button>
+    <div class="out xs" id="sideRoleBox">وارد نشده‌اید.</div>
+  </aside>
+
+  <main>
+  <!-- ================= صفحه اصلی خوشگل ================= -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <span class="chip" style="background:rgba(255,255,255,.25);color:#fff;border-color:rgba(255,255,255,.4)">✦ سوپراپ آموزشی MOJTAB PRO</span>
+      <h1 class="hero-title">یادگیری، کلاس آنلاین<br>و مدیریت؛ همه در یک جا 🌟</h1>
+      <p>سلام <b id="homeName">دوست عزیز</b>! کلاس آنلاین با دوربین و صدای واضح تبلت، آموزش زبان با کارنامه، پنل جدا برای دانش‌آموزها و پنل کامل مدیریت برای مجتمع محمدی.</p>
+      <div class="row">
+        <button class="btn btn-p" data-nav="classroom">🎓 ورود به کلاس آنلاین</button>
+        <button class="btn" data-nav="languages">🌍 آموزش زبان</button>
+        <button class="btn" data-nav="panel">👤 پنل من</button>
+      </div>
+    </div>
+
+    <div class="grid g4">
+      <div class="panel center"><div class="stat-num" style="color:var(--a)">Full HD</div><div class="xs muted bold">تصویر دوربین تبلت</div></div>
+      <div class="panel center"><div class="stat-num" style="color:var(--b)">۴ زبان</div><div class="xs muted bold">انگلیسی، عربی، فرانسوی، آلمانی</div></div>
+      <div class="panel center"><div class="stat-num" style="color:var(--d)" id="statUsers">۰</div><div class="xs muted bold">کاربر ثبت‌شده</div></div>
+      <div class="panel center"><div class="stat-num" style="color:var(--c)" id="statInbox">۰</div><div class="xs muted bold">پیام پایان ترم در انتظار مدیر</div></div>
+    </div>
+
+    <!-- استودیو پس‌زمینه -->
+    <div class="panel">
+      <div class="between">
+        <div><span class="chip" style="color:var(--d)">🎨 استودیو پس‌زمینه</span><h2 class="black" style="margin:6px 0 2px">پس‌زمینه خودت را انتخاب کن</h2><p class="xs muted" style="margin:0">اگر وارد شده باشی، پس‌زمینه برای خودت ذخیره می‌شود و هر بار با نام کاربری‌ات برمی‌گردد. اگر وارد نشده باشی، به‌عنوان پس‌زمینه پیش‌فرض سایت ذخیره می‌شود.</p></div>
+        <span class="chip" id="bgOwnerLbl">حالت مهمان: پیش‌فرض سایت</span>
+      </div>
+      <div class="grid g4 mt" id="presetRow">
+        <div class="swatch" data-preset="sky" style="background:linear-gradient(135deg,#38bdf8,#a78bfa,#34d399)">☁️ آسمانی</div>
+        <div class="swatch" data-preset="sunset" style="background:linear-gradient(135deg,#fb923c,#ec4899,#facc15)">🌇 غروب</div>
+        <div class="swatch" data-preset="ocean" style="background:linear-gradient(135deg,#06b6d4,#2563eb,#0d9488)">🌊 اقیانوس</div>
+        <div class="swatch" data-preset="forest" style="background:linear-gradient(135deg,#22c55e,#0f766e,#166534)">🌿 جنگل</div>
+        <div class="swatch" data-preset="rose" style="background:linear-gradient(135deg,#f9a8d4,#a78bfa,#fda4af)">🌸 صورتی</div>
+        <div class="swatch" data-preset="night" style="background:linear-gradient(135deg,#3b82f6,#1e1b4b,#0f172a)">🌙 شب</div>
+        <div class="swatch" data-preset="fire" style="background:linear-gradient(135deg,#ef4444,#f59e0b,#7c2d12)">🔥 آتشین</div>
+        <div class="swatch" data-preset="candy" style="background:linear-gradient(135deg,#f0abfc,#67e8f9,#86efac)">🍬 آب‌نباتی</div>
+      </div>
+      <div class="grid g2 mt">
+        <div class="card">
+          <b class="sm">🖼 عکس دلخواه خودت</b>
+          <input id="bgUrlInp" class="inp" placeholder="لینک عکس را اینجا بپیچانید... https://" dir="ltr">
+          <div class="row">
+            <button class="btn btn-sm btn-p" id="bgUrlBtn">اعمال لینک عکس</button>
+            <label class="btn btn-sm btn-g" for="bgFileInp" style="cursor:pointer">📂 آپلود عکس از دستگاه</label>
+            <input type="file" id="bgFileInp" accept="image/*" class="hide">
+          </div>
+          <p class="xs muted mt">عکس آپلودشده روی همین دستگاه ذخیره می‌شود؛ برای دیدن آن در دستگاه دیگر، از لینک عکس (URL) استفاده کنید.</p>
+        </div>
+        <div class="card">
+          <b class="sm">☀️ روشنی پس‌زمینه</b>
+          <input type="range" id="bgOpacity" min="0" max="85" value="35" class="w100">
+          <div class="xs muted"><span id="bgOpacityVal">۳۵٪</span> لایه روشن روی عکس — هرچه بیشتر، متن خواناتر می‌شود.</div>
+          <div class="row mt">
+            <button class="btn btn-sm btn-a" id="bgResetBtn">↺ برگرداندن پس‌زمینه پیش‌فرض</button>
+          </div>
+          <div class="out xs" id="bgMsg">یک تم آماده را لمس کنید تا همین لحظه اعمال شود.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card bento" data-nav="classroom"><div class="iconbox grad1">🎓</div><b>کلاس آنلاین ارتقایافته</b><p class="xs muted">دوربین و میکروفون تبلت با کیفیت بالا، حذف اکو و نویز، تست صدا، صدای دانش‌آموزها، تخته هوشمند و ضبط کلاس.</p><span class="chip">وارد شوید ←</span></div>
+      <div class="card bento" data-nav="languages"><div class="iconbox grad2">🌍</div><b>آموزش زبان و کارنامه</b><p class="xs muted">درس‌ها را کامل کنید؛ وقتی ترم تمام شد پیام برای مدیریت می‌رود و مدیر برایتان کارنامه صادر می‌کند.</p><span class="chip">شروع یادگیری ←</span></div>
+      <div class="card bento" data-nav="panel"><div class="iconbox grad3">👤</div><b>پنل شخصی و مدیریت</b><p class="xs muted">با شماره موبایل ثبت‌نام کنید. دانش‌آموز پنل خودش را دارد؛ مجتمع محمدی پنل مدیریت و دیدن همه کاربرها را دارد.</p><span class="chip">ورود / ثبت‌نام ←</span></div>
+      <div class="card bento" data-nav="tools"><div class="iconbox grad4">✨</div><b>ابزارها و تمرکز</b><p class="xs muted">پومودورو، چک‌لیست روزانه و یادآور باشگاه در یک نگاه.</p></div>
+      <div class="card bento" data-nav="academy"><div class="iconbox grad1">📐</div><b>آکادمی پایه</b><p class="xs muted">جدول ضرب، ماشین‌حساب علمی و حل مرحله‌به‌مرحله معادله.</p></div>
+      <div class="card bento" data-nav="market"><div class="iconbox grad2">🛍</div><b>مارکت من</b><p class="xs muted">برنامه‌های خودتان را اضافه و مدیریت کنید.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= کلاس آنلاین ================= -->
+  <section id="classroom" class="page">
+    <div class="panel">
+      <div class="between"><div><span class="chip" style="color:var(--b)">🎓 کلاس آنلاین ارتقایافته</span><h2 class="black" style="margin:6px 0 2px">صدا و تصویر تبلت، درست و واضح</h2><p class="xs muted" style="margin:0">اتصال هم‌زمان چند دستگاه از راه دور به سرور WebRTC نیاز دارد (راهنما پایین است)؛ تست‌ها و تنظیمات این دستگاه اینجا دقیق انجام می‌شود.</p></div><span class="chip" id="classTimer">⏱ 00:00</span></div>
+      <div class="grid g4 mt">
+        <div class="card center"><b class="xs">📷 دوربین</b><div class="bold mt" id="stCam">خاموش</div></div>
+        <div class="card center"><b class="xs">🎙 میکروفون</b><div class="bold mt" id="stMic">خاموش</div></div>
+        <div class="card center"><b class="xs">🔊 صدای ورودی کلاس</b><div class="bold mt" id="stIn">قطع</div></div>
+        <div class="card center"><b class="xs">✨ کیفیت واقعی تصویر</b><div class="bold mt xs" id="stQ">—</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <b>🔧 انتخاب ابزار درست تبلت</b>
+      <div class="grid g3 mt">
+        <div><label class="xs bold">دوربین</label><select id="camSel" class="inp"></select></div>
+        <div><label class="xs bold">میکروفون</label><select id="micSel" class="inp"></select></div>
+        <div><label class="xs bold">بلندگو / هدفون خروجی</label><select id="spkSel" class="inp"></select></div>
+      </div>
+      <div class="row mt">
+        <button class="btn btn-sm" id="refreshDevBtn">🔄 به‌روزرسانی ابزارها</button>
+        <button class="btn btn-p" id="camBtn">📷 دوربین با کیفیت بالا</button>
+        <button class="btn btn-g" id="micBtn">🎙 میکروفون واضح</button>
+        <button class="btn" id="flipBtn">🔁 جلو/عقب تبلت</button>
+        <button class="btn btn-a" id="screenBtn">🖥 اشتراک صفحه</button>
+        <button class="btn" id="timerBtn">⏱ تایمر کلاس</button>
+      </div>
+      <div class="out xs" id="devNote">اول دوربین یا میکروفون را روشن کنید و اجازه بدهید؛ بعد نام دقیق ابزارها مشخص می‌شود.</div>
+      <div class="grid g2 mt">
+        <div class="card">
+          <b class="sm">🎚 سطح صدای شما (زنده)</b><div class="meter mt"><i id="micMeter"></i></div>
+          <p class="xs muted">اگر هنگام حرف‌زدن حرکت نکرد، میکروفون اشتباه انتخاب شده یا دسترسی بسته است.</p>
+          <div class="row"><button class="btn btn-sm btn-p" id="micTestBtn">▶ تست ۴ ثانیه‌ای صدای من</button><button class="btn btn-sm" id="spkTestBtn">🔊 تست بلندگو</button></div>
+          <audio id="micTestPlayer" controls class="hide w100 mt"></audio>
+          <label class="xs bold mt">تقویت صدای خودتان</label><input type="range" id="micGain" min="0.5" max="3" step="0.1" value="1.4" class="w100"><span class="xs" id="micGainVal">1.4x — حذف اکو، نویز و بهره خودکار همیشه روشن است</span>
+        </div>
+        <div class="card">
+          <b class="sm">👩‍🎓 صدای دانش‌آموزها در این دستگاه</b><div class="meter mt"><i id="inMeter"></i></div>
+          <div class="row mt"><button class="btn btn-sm btn-r" id="inBtn">🎧 وصل کردن صدای ورودی</button><button class="btn btn-sm btn-danger" id="inStopBtn">قطع</button></div>
+          <label class="xs bold mt">بلندی صدای دانش‌آموزها</label><input type="range" id="inGain" min="0.5" max="4" step="0.1" value="1.8" class="w100"><span class="xs" id="inGainVal">1.8x تقویت‌شده</span>
+          <audio id="remoteAudio" autoplay playsinline class="hide"></audio>
+          <p class="xs muted">برای شنیدن صدای واقعی دانش‌آموزها روی تبلت‌های دیگر، کلاس باید روی سرور باشد (توضیح پایین).</p>
+        </div>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <div class="between mb"><b>🎥 تصویر زنده</b><span class="chip" id="handChip">دست پایین</span></div>
+        <video id="localVideo" class="vid" autoplay muted playsinline></video>
+        <div class="row mt"><button class="btn btn-sm btn-a" id="handBtn">✋ بالا بردن دست</button><button class="btn btn-sm btn-p" id="recBtn">⏺ ضبط کلاس</button><a class="btn btn-sm btn-g hide" id="recDl">⬇ دانلود ضبط</a><span class="xs muted">واکنش:</span><button class="btn btn-sm" data-react="❤️">❤️</button><button class="btn btn-sm" data-react="👏">👏</button><button class="btn btn-sm" data-react="🔥">🔥</button></div>
+      </div>
+      <div class="panel"><b>💬 گفت‌وگوی کلاس</b><div id="chatBox" class="chat mt"><div class="msg"><b>سیستم:</b> قبل از شروع، تست صدا و تصویر را انجام دهید.</div></div><div class="row mt"><input id="chatInp" class="inp" placeholder="پیام..." style="flex:1;margin:0"><button class="btn btn-p" id="chatSend">ارسال</button></div></div>
+    </div>
+    <div class="panel">
+      <div class="between mb"><b>🖍 تخته هوشمند</b><div class="row"><input type="color" id="wbColor" value="#0284c7"><button class="btn btn-sm btn-danger" id="wbClear">🧹 پاک</button><button class="btn btn-sm btn-g" id="wbDl">💾 PNG</button></div></div>
+      <canvas id="wb" class="wb" width="1100" height="350"></canvas>
+    </div>
+    <details><summary>🛠 عیب‌یابی صدا و تصویر تبلت — قدم‌به‌قدم</summary>
+      <ol class="sm">
+        <li>سایت حتماً روی <b>https</b> باشد و در مرورگر Chrome تبلت باز شود.</li>
+        <li>کنار آدرس، مجوزهای Camera و Microphone را «اجازه» کنید و صفحه را تازه کنید.</li>
+        <li>هدفون را وصل و میکروفون درست را از فهرست بالا انتخاب کنید.</li>
+        <li>با تست ۴ ثانیه‌ای حرف بزنید؛ اگر صدای خودتان را شنیدید ولی طرف مقابل نه، مشکل از اینترنت/سرور کلاس است.</li>
+        <li><b>اتصال واقعی چندنفره:</b> فایل HTML به‌تنهایی صدا را به همه تبلت‌ها نمی‌رساند؛ باید یک سرویس WebRTC (مثل LiveKit یا mediasoup روی سرور) وصل شود. آماده‌سازی آن، مرحله بعد از این نسخه است.</li>
+      </ol></details>
+  </section>
+
+  <!-- ================= زبان ================= -->
+  <section id="languages" class="page">
+    <div class="panel">
+      <span class="chip" style="color:var(--c)">🌍 آموزش زبان</span>
+      <h2 class="black" style="margin:6px 0">ترم ۱ زبان — پیشرفت و درخواست کارنامه</h2>
+      <p class="sm muted">درس‌ها را تیک بزنید. در ۱۰۰٪، پیام پایان ترم برای مدیریت می‌رود تا کارنامه صادر کند.</p>
+      <div class="row mt mb" id="langTabs">
+        <button class="btn btn-sm active" data-lang="en">🇬🇧 English</button><button class="btn btn-sm" data-lang="ar">🇸🇦 العربية</button><button class="btn btn-sm" data-lang="fr">🇫🇷 Français</button><button class="btn btn-sm" data-lang="de">🇩🇪 Deutsch</button>
+      </div>
+      <div class="bar mb"><i id="termBar" style="width:0%"></i></div><div class="xs bold mb" id="termPct">پیشرفت: ۰٪</div>
+      <div id="lessonList" class="grid" style="gap:8px"></div>
+      <div class="card center mt" style="cursor:pointer" id="fcScene"><div class="xs muted">فلش‌کارت — کلیک کنید</div><div class="black" style="font-size:1.6rem" id="fcWord">Hello</div><div class="bold" id="fcMean" style="color:var(--a)">—</div></div>
+      <div class="row mt"><button class="btn btn-sm" id="fcPrev">◀ قبلی</button><button class="btn btn-sm btn-p" id="fcSpeak">🔊 تلفظ</button><button class="btn btn-sm" id="fcNext">بعدی ▶</button><button class="btn btn-sm btn-g" id="finishTermBtn" disabled>✅ اعلام پایان ترم به مدیریت</button></div>
+      <div class="out xs" id="termStatus">هنوز درخواستی ثبت نشده است.</div>
+    </div>
+  </section>
+
+  <!-- ================= پنل کاربر / مدیریت ================= -->
+  <section id="panel" class="page">
+    <div id="authBox">
+      <div class="panel center" style="padding:28px 20px">
+        <div style="font-size:2.4rem">👤</div>
+        <h2 class="black" style="margin:4px 0">ورود و ثبت‌نام در MOJTAB PRO</h2>
+        <p class="sm muted" style="max-width:640px;margin:auto">ثبت‌نام با <b>شماره موبایل</b> انجام می‌شود تا مدیر بتواند همه کاربرها را ببیند و با آن‌ها در تماس باشد. اگر نام شما دقیقاً «مجتمع محمدی» باشد، وارد پنل مدیریت می‌شوید.</p>
+      </div>
+      <div class="grid g2">
+        <div class="panel">
+          <h3 class="black" style="margin-top:0">🔐 ورود</h3>
+          <label class="xs bold">نام کاربری یا شماره موبایل</label>
+          <input id="loginUser" class="inp" placeholder="مثلاً 09123456789 یا ali123">
+          <label class="xs bold">رمز عبور</label>
+          <input id="loginPass" type="password" class="inp" placeholder="رمز عبور">
+          <button class="btn btn-p w100 mt" id="loginBtn">ورود به پنل من</button>
+          <div class="out xs" id="loginMsg">مدیر سایت از قبل ساخته شده است.</div>
+        </div>
+        <div class="panel">
+          <h3 class="black" style="margin-top:0">📱 ثبت‌نام کاربر جدید</h3>
+          <label class="xs bold">نام و نام خانوادگی *</label><input id="regName" class="inp" placeholder="مثلاً علی محمدی">
+          <label class="xs bold">شماره موبایل * (۱۱ رقم، با 09 شروع شود)</label><input id="regMobile" class="inp" placeholder="09xxxxxxxxx" dir="ltr" inputmode="numeric">
+          <div class="grid g2">
+            <div><label class="xs bold">نام کاربری *</label><input id="regUser" class="inp" placeholder="نام کاربری"></div>
+            <div><label class="xs bold">رمز عبور *</label><input id="regPass" type="password" class="inp" placeholder="رمز عبور"></div>
+            <div><label class="xs bold">شهر</label><input id="regCity" class="inp" placeholder="تهران"></div>
+            <div><label class="xs bold">نقش</label><select id="regRole" class="inp"><option value="student">🎒 دانش‌آموز</option><option value="teacher">👩‍🏫 معلم / مدرس</option><option value="user">👤 کاربر عمومی</option></select></div>
+          </div>
+          <button class="btn btn-g w100 mt" id="registerBtn">✅ ساخت حساب و ورود</button>
+          <div class="out xs" id="regMsg"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sessionBar" class="panel hide between">
+      <div><b id="sessionTxt"></b><div class="xs muted" id="sessionSub"></div></div>
+      <div class="row"><button class="btn btn-sm" data-nav="home">🏠 خانه</button><button class="btn btn-sm btn-danger" id="logoutBtn">خروج از حساب</button></div>
+    </div>
+
+    <!-- پنل دانش‌آموز / کاربر -->
+    <div id="studentPanel" class="hide">
+      <div class="panel"><h2 class="black" style="margin:0">🎒 پنل کاربری — <span id="stuName"></span></h2><p class="xs muted">اطلاعات حساب، دوره‌ها و کارنامه‌های شما. مدیر همه این اطلاعات را در پنل مدیریت می‌بیند.</p></div>
+      <div class="grid g2">
+        <div class="panel">
+          <b>👤 اطلاعات و ویرایش پروفایل من</b>
+          <label class="xs bold mt">نام کامل</label><input id="myName" class="inp">
+          <label class="xs bold">شماره موبایل</label><input id="myMobile" class="inp" dir="ltr">
+          <label class="xs bold">شهر</label><input id="myCity" class="inp">
+          <div class="out xs" id="myInfoOut"></div>
+          <button class="btn btn-p w100 mt" id="saveMyBtn">💾 ذخیره تغییرات پروفایل</button>
+          <button class="btn w100 mt" data-nav="home">🎨 تغییر پس‌زمینه من (صفحه اصلی)</button>
+        </div>
+        <div class="panel"><b>📚 دوره‌ها و پیشرفت من</b><div id="myCourses" class="out xs"></div><button class="btn btn-g w100 mt" data-nav="languages">ادامه آموزش زبان ←</button></div>
+      </div>
+      <div class="panel"><b>🏅 کارنامه‌های من</b><div id="myCards" class="out xs">کارنامه‌ای صادر نشده است.</div></div>
+    </div>
+
+    <!-- پنل مدیر -->
+    <div id="adminPanel" class="hide">
+      <div class="panel" style="border:2px solid var(--b)">
+        <div class="between"><div><span class="badge b-admin">👑 مدیر و مالک سایت</span><h2 class="black" style="margin:6px 0 2px">پنل مدیریت — مجتمع محمدی</h2><p class="xs muted" style="margin:0">فقط شما این پنل را می‌بینید: همه کاربرها، پیام‌های پایان ترم و صدور کارنامه.</p></div><span style="font-size:2rem">⚙️</span></div>
+      </div>
+      <div class="grid g2">
+        <div class="panel"><b>📬 صندوق پیام‌ها (پایان ترم دانش‌آموزها)</b><div id="adminInbox" class="out xs">پیامی نیست.</div></div>
+        <div class="panel">
+          <b>🎓 صدور کارنامه</b>
+          <select id="cardStudent" class="inp"></select>
+          <div class="grid g2">
+            <select id="cardLang" class="inp"><option>انگلیسی</option><option>عربی</option><option>فرانسوی</option><option>آلمانی</option></select>
+            <select id="cardTerm" class="inp"><option>ترم ۱</option><option>ترم ۲</option><option>ترم ۳</option></select>
+            <input id="scListen" type="number" min="0" max="20" class="inp" placeholder="شنیداری /۲۰"><input id="scSpeak" type="number" min="0" max="20" class="inp" placeholder="گفتاری /۲۰">
+            <input id="scRead" type="number" min="0" max="20" class="inp" placeholder="خواندن /۲۰"><input id="scWrite" type="number" min="0" max="20" class="inp" placeholder="نوشتن /۲۰">
+          </div>
+          <input id="cardComment" class="inp" placeholder="نظر مدیر (اختیاری)">
+          <button class="btn btn-p w100 mt" id="issueCardBtn">📜 صدور و ارسال کارنامه به دانش‌آموز</button>
+          <div class="out xs" id="cardMsg"></div>
+          <button class="btn btn-sm w100 mt" data-nav="home">🎨 تنظیم پس‌زمینه پیش‌فرض سایت</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="between mb"><b>👥 همه کاربران سایت (<span id="usersCountLbl">۰</span> نفر)</b>
+          <div class="row"><input id="userSearch" class="inp" placeholder="🔍 جستجو: نام، موبایل، شهر..." style="width:230px;margin:0"><button class="btn btn-sm btn-g" id="exportUsersBtn">⬇ خروجی کاربران</button></div></div>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>نام کامل</th><th>نام کاربری</th><th>شماره موبایل</th><th>شهر</th><th>نقش</th><th>تاریخ عضویت</th><th>پیشرفت انگلیسی</th><th>کارنامه</th><th>عملیات</th></tr></thead>
+          <tbody id="usersTbody"></tbody>
+        </table></div>
+        <div class="out xs" id="adminNote">مدیر (مجتمع محمدی) قابل حذف نیست.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ابزارها -->
+  <section id="tools" class="page">
+    <div class="grid g3">
+      <div class="panel center"><b>⏱ تایمر تمرکز پومودورو</b><div class="black mt" id="pomo" style="font-size:2.1rem;color:var(--a)">25:00</div><div class="row" style="justify-content:center"><button class="btn btn-sm btn-p" id="pomoStart">▶ شروع</button><button class="btn btn-sm" id="pomoReset">↻ ریست</button></div></div>
+      <div class="panel"><b>📋 چک‌لیست روزانه</b><div class="row mt"><input id="todoInp" class="inp" placeholder="کار جدید" style="flex:1;margin:0"><button class="btn btn-sm btn-p" id="todoAdd">＋</button></div><div id="todoList" class="out xs"></div></div>
+      <div class="panel"><b>🏋️ باشگاه</b><div class="row mt"><input id="gymInp" class="inp" placeholder="تمرین" style="flex:1;margin:0"><button class="btn btn-sm btn-r" id="gymAdd">ثبت</button></div><div id="gymList" class="out xs"></div></div>
+    </div>
+  </section>
+
+  <!-- آکادمی -->
+  <section id="academy" class="page">
+    <div class="grid g2">
+      <div class="panel"><b>✖️ جدول ضرب تعاملی</b><div id="multGrid" class="mt sm"></div><div class="out bold" id="multOut">روی یک خانه کلیک کنید.</div></div>
+      <div class="panel"><b>🧮 ماشین‌حساب و حل معادله</b><input id="calcInp" class="inp mt" placeholder="sqrt(81)+2**4" dir="ltr"><button class="btn btn-p w100" id="calcBtn">محاسبه</button><div class="out bold" id="calcOut">نتیجه...</div>
+      <div class="row mt"><input id="eqA" type="number" class="inp" value="2" style="width:72px"><input id="eqB" type="number" class="inp" value="6" style="width:72px"><input id="eqC" type="number" class="inp" value="18" style="width:72px"><button class="btn btn-sm btn-g" id="eqBtn">حل ax+b=c</button></div><div class="out xs" id="eqOut"></div></div>
+    </div>
+  </section>
+
+  <!-- مارکت -->
+  <section id="market" class="page">
+    <div class="panel"><b>🛍 مارکت من</b><div class="row mt"><input id="mktName" class="inp" placeholder="نام برنامه" style="flex:1;margin:0"><button class="btn btn-sm btn-p" id="mktAdd">افزودن</button></div><div id="mktGrid" class="grid g3 mt"></div></div>
+  </section>
+
+
+  <section id="devices" class="page">
+    <div class="panel"><div class="between"><div><span class="chip"> MOJTAB DEVICE LAB</span><h2 class="black">دستگاه‌های هوشمند</h2><p class="sm muted">هر دستگاه فضای مستقل، فروشگاه و برنامه‌های مخصوص خودش را دارد.</p></div><button class="btn btn-p" id="showControlBtn">⌄ کنترل سنتر</button></div></div>
+
+    <div class="device-tabs">
+      <button class="btn btn-p" type="button" data-device-tab="phone">📱 صفحه آیفون ۵</button>
+      <button class="btn" type="button" data-device-tab="laptop">💻 صفحه لپ‌تاپ</button>
+    </div>
+    <div class="panel device-block device-active" id="phoneWorkspace">
+      <div class="between"><div><span class="chip">📱 iPhone 5 Simulator</span><h2 class="black">آیفون ۵ کلاسیک</h2><p class="sm muted">نمای جلو و پشت دستگاه، دکمه Home و برنامه‌های قابل اجرا.</p></div><div class="row"><button class="btn btn-p" id="iphoneFlip">🔄 پشت و رو</button></div></div>
+      <div class="iphone-stage">
+        <div class="iphone-shell" id="iphoneShell">
+          <div class="iphone-face iphone-front">
+            <div class="iphone-bezel"><div class="iphone-camera"></div><div class="iphone-speaker"></div><div class="iphone-status"><span>Verizon ●</span><span>9:41 AM</span><span>▰ 100%</span></div>
+              <div class="iphone-wall" id="iphoneWall">
+                <div id="iphoneHomeScreen"><div class="iphone-grid" id="iphoneIcons"></div></div>
+                <div class="ios-appview" id="iosAppView"><div class="between"><b id="iosAppTitle">برنامه</b><button class="btn btn-sm" id="iosBack">بازگشت</button></div><div id="iosAppContent" class="center mt">برنامه</div></div>
+                <div class="iphone-dock" id="iphoneDock"></div>
+              </div>
+            </div>
+            <button class="iphone-home" id="iphoneHome" aria-label="دکمه هوم"><i></i></button>
+          </div>
+          <div class="iphone-face iphone-back"><div class="iphone-back-camera"></div><div class="iphone-apple">●</div><div class="iphone-back-mark">iPhone<br><small>Designed by MOJTAB</small></div></div>
+        </div>
+      </div>
+      <div class="device-store">
+        <div class="between"><b> App Store آیفون</b><span class="xs muted" id="phoneInstalledCount">برنامه‌های نصب‌شده</span></div>
+        <div class="grid g3 mt" id="phoneStore"></div>
+      </div>
+      <div class="panel mt"><b>🖼 تصویر زمینه آیفون</b><div class="grid g4 mt" id="wallChoices"><div class="ios-wallpaper wall-blue" data-wall="blue"></div><div class="ios-wallpaper wall-purple" data-wall="purple"></div><div class="ios-wallpaper wall-orange" data-wall="orange"></div><div class="ios-wallpaper wall-red" data-wall="red"></div></div></div>
+    </div>
+    <div class="panel device-block" id="laptopWorkspace">
+      <div class="between"><div><span class="chip">💻 MOJTAB LAPTOP</span><h2 class="black">لپ‌تاپ مستقل</h2><p class="sm muted">صفحه‌نمایش بزرگ، لولا، کیبورد، ترک‌پد و ماوس قابل استفاده.</p></div><button class="btn btn-p" id="laptopPower">⏻ بستن لپ‌تاپ</button></div>
+      <div class="laptop-wrap" id="laptopWrap">
+        <div class="laptop-lid" id="laptopLid">
+          <div id="appleDesk">
+            <div class="between"><b>MOJTAB DESKTOP</b><span class="xs">● Wi‑Fi　🔋 100%</span></div>
+            <div class="desk-screen mt" id="deskScreen">
+              <button class="desk-icon" data-deskapp="فایل‌ها"><span>📁</span>فایل‌ها</button><button class="desk-icon" data-deskapp="مرورگر"><span>🌐</span>مرورگر</button><button class="desk-icon" data-deskapp="یادداشت"><span>📝</span>یادداشت</button><button class="desk-icon" data-deskapp="گالری"><span>🖼️</span>گالری</button><button class="desk-icon" data-deskapp="تقویم"><span>📅</span>تقویم</button><button class="desk-icon" data-deskapp="موزیک"><span>🎵</span>موزیک</button><button class="desk-icon" data-deskapp="تنظیمات"><span>⚙️</span>تنظیمات</button><button class="desk-icon" data-deskapp="بازی‌ها"><span>🎮</span>بازی‌ها</button>
+              <div class="desk-pointer" id="deskPointer"></div>
+            </div>
+            <div class="desk-dock"><span>📁</span><span>🌐</span><span>🎵</span><span>⚙️</span></div>
+            <div class="out mt" id="deskAppOutput">روی آیکون‌ها کلیک کنید یا از فروشگاه برنامه نصب کنید.</div>
+            <div class="device-store"><div class="between"><b>🛍 فروشگاه لپ‌تاپ</b><span class="xs muted" id="laptopInstalledCount">برنامه‌های نصب‌شده</span></div><div class="grid g3 mt" id="laptopStore"></div></div>
+          </div>
+        </div>
+        <div class="laptop-base">
+          <div class="laptop-keys" id="laptopKeys" aria-label="صفحه کلید لپ تاپ"></div>
+          <div class="laptop-bottom"><div class="laptop-trackpad" id="laptopTrackpad" title="ترک‌پد"></div><div class="mouse-shape" id="laptopMouse" title="برای کلیک روی برنامه‌های دسکتاپ بزنید"><span></span></div></div>
+        </div>
+      </div>
+      <div class="center xs muted" id="laptopState">لپ‌تاپ باز است؛ برای بستن، دکمه بالای دستگاه را بزنید.</div>
+    </div>
+  </section>
+  <section id="djstudio" class="page"><div class="panel"><span class="chip">🎚 MOJTAB DJ STUDIO</span><h2 class="black">دیجی استودیو</h2><p class="sm muted">دو صفحه مجازی، اکولایزر، کراس‌فیدر، ولوم و افکت‌های نمایشی. برای میکس واقعی، فایل صوتی خودتان را بارگذاری کنید.</p><div class="row mt"><input type="file" id="djAudioFile" class="inp" accept="audio/*"><audio id="djAudio" controls class="w100"></audio></div><div class="dj-deck mt"><div class="dj-eq" id="djEq"></div><div class="dj-decks"><div><div class="dj-platter" id="platterA"></div><div class="center bold">DECK A</div><input id="djVolA" type="range" min="0" max="1" step="0.01" value="0.8" class="w100"><div class="dj-pad"><button data-sound="beat">Beat</button><button data-sound="echo">Echo</button><button data-sound="rise">Rise</button></div></div><div><div class="dj-platter" id="platterB"></div><div class="center bold">DECK B</div><input id="djVolB" type="range" min="0" max="1" step="0.01" value="0.8" class="w100"><div class="dj-pad"><button data-sound="bass">Bass</button><button data-sound="laser">Laser</button><button data-sound="wow">Wow</button></div></div></div><div class="dj-controls"><button class="btn btn-p" id="djPlay">▶ پخش / مکث</button><button class="btn" id="djStop">■ توقف</button><label class="xs">کراس‌فید <input id="djCross" type="range" min="0" max="100" value="50"></label></div><div class="out xs mt" id="djStatus">یک فایل صوتی انتخاب کنید تا پخش و کنترل شود.</div></div></div></section>
+  </main>
+</div>
+
+<nav class="dock">
+  <button class="dock-btn active" data-nav="home"><span>🏠</span>خانه</button>
+  <button class="dock-btn" data-nav="classroom"><span>🎓</span>کلاس</button>
+  <button class="dock-btn" data-nav="languages"><span>🌍</span>زبان</button>
+  <button class="dock-btn" data-nav="panel"><span>👤</span>پنل</button>
+  <button class="dock-btn" data-nav="tools"><span>✨</span>ابزار</button>
+  <button class="dock-btn" data-nav="market"><span>🛍</span>مارکت</button>
+  <button class="dock-btn" data-nav="devices"><span>📱</span>دستگاه</button>
+  <button class="dock-btn" data-nav="djstudio"><span>🎛</span>دیجی</button>
+</nav>
+<div id="dynamicIsland"><span class="island-dot"></span><span>MOJTAB</span><span id="islandLabel">آماده</span></div>
+<div id="controlOverlay"><div class="control-panel"><div class="between mb"><b>⌄ کنترل سنتر</b><button class="btn btn-sm" id="closeControl">✕ بستن</button></div><div class="control-grid"><button class="control-tile on" data-toggle="wifi">◉<br>Wi‑Fi</button><button class="control-tile" data-toggle="bluetooth">ᛒ<br>Bluetooth</button><button class="control-tile" data-toggle="airplane">✈<br>حالت پرواز</button><button class="control-tile" data-toggle="focus">☾<br>تمرکز</button><button class="control-tile" data-toggle="torch">🔦<br>چراغ‌قوه</button><button class="control-tile" data-toggle="record">⏺<br>ضبط صفحه (نمایشی)</button></div><div class="control-sliders"><label>☀ روشنایی<input type="range" min="10" max="100" value="80" id="brightnessSlider"></label><label>🔊 صدا<input type="range" min="0" max="100" value="65" id="volumeSlider"></label></div><div class="out xs mt">کنترل‌های این پنل نمایشی هستند و تنظیمات واقعی سیستم‌عامل را تغییر نمی‌دهند.</div></div></div>
+<div id="toasts" class="toast-stack"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;$('toasts').appendChild(d);setTimeout(()=>d.remove(),3400)}
+const normName=s=>String(s||'').trim().replace(/\s+/g,' ').replace(/ي/g,'ی').replace(/ك/g,'ک');
+const toEn=s=>String(s||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+const validMobile=m=>/^09\d{9}$/.test(toEn(m));
+const faNum=n=>Number(n).toLocaleString('fa-IR');
+
+/* ---------- ناوبری ---------- */
+function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.dock-btn').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));closeDr();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-nav]').forEach(el=>el.addEventListener('click',()=>openPage(el.dataset.nav)));
+function closeDr(){$('drawer').classList.remove('open');$('drawerBd').classList.remove('open');document.body.style.overflow=''}
+$('hamBtn').onclick=()=>{$('drawer').classList.add('open');$('drawerBd').classList.add('open');document.body.style.overflow='hidden'};
+$('closeDrawer').onclick=closeDr;$('drawerBd').onclick=closeDr;
+$('themeBtn').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'sky':'dark';toast('تم تغییر کرد')};
+setInterval(()=>{const n=new Date();$('clock').textContent=n.toLocaleTimeString('fa-IR');$('dateTxt').textContent=n.toLocaleDateString('fa-IR',{day:'numeric',month:'long'})},1000);
+
+/* ---------- پس‌زمینه شخصی ---------- */
+const PRESETS={
+ sky:'linear-gradient(135deg,#bae6fd 0%,#ddd6fe 48%,#bbf7d0 100%)',
+ sunset:'linear-gradient(135deg,#fed7aa 0%,#fbcfe8 48%,#fef3c7 100%)',
+ ocean:'linear-gradient(135deg,#cffafe,#dbeafe 52%,#ccfbf1)',
+ forest:'linear-gradient(135deg,#bbf7d0,#d1fae5 50%,#fef9c3)',
+ rose:'linear-gradient(135deg,#fce7f3,#ede9fe 50%,#ffe4e6)',
+ night:'linear-gradient(135deg,#1e3a5f,#312e81 50%,#0f172a)',
+ fire:'linear-gradient(135deg,#fecaca,#fed7aa 50%,#fde68a)',
+ candy:'linear-gradient(135deg,#f5d0fe,#a5f3fc 50%,#bbf7d0)'
+};
+let siteBg=get('mj_site_bg_v4',{type:'preset',value:'sky',op:35});
+function applyBg(bg){
+ if(!bg)return;
+ document.querySelectorAll('.swatch').forEach(s=>s.classList.toggle('sel',bg.type==='preset'&&s.dataset.preset===bg.value));
+ const op=(bg.op??35)/100;
+ let layer;
+ if(bg.type==='url')layer='linear-gradient(rgba(255,255,255,'+op+'),rgba(255,255,255,'+op+')),url("'+String(bg.value).replace(/"/g,'')+'")';
+ else layer=PRESETS[bg.value]||PRESETS.sky;
+ document.body.style.backgroundImage=layer;
+ const ov=$('bgOpacity');if(ov){ov.value=bg.op??35;$('bgOpacityVal').textContent=faNum(bg.op??35)+'٪'}
+}
+function saveBg(bg){
+ const u=curUser();
+ if(u){u.bg=bg;const ok=set('mj_users_v4',users);$('bgMsg').textContent=ok?'پس‌زمینه «'+u.name+'» ذخیره شد و دفعه بعد با ورود شما برمی‌گردد.':'عکس خیلی بزرگ است؛ لینک عکس بفرستید یا عکس کوچک‌تر انتخاب کنید.';$('bgOwnerLbl').textContent='پس‌زمینه شخصی: '+u.name}
+ else{siteBg=bg;set('mj_site_bg_v4',bg);$('bgMsg').textContent='به‌عنوان پس‌زمینه پیش‌فرض سایت ذخیره شد.';$('bgOwnerLbl').textContent='حالت مهمان: پیش‌فرض سایت'}
+ applyBg(bg);renderAuth(false);
+}
+document.querySelectorAll('.swatch').forEach(s=>s.onclick=()=>{saveBg({type:'preset',value:s.dataset.preset,op:+$('bgOpacity').value});toast('پس‌زمینه اعمال شد 🎨')});
+$('bgOpacity').oninput=e=>{const u=curUser();const bg=u&&u.bg?u.bg:(siteBg.type==='preset'?siteBg:{type:'preset',value:'sky',op:35});bg.op=+e.target.value;applyBg(bg);$('bgOpacityVal').textContent=faNum(e.target.value)+'٪'};
+$('bgOpacity').onchange=e=>{const u=curUser();const bg=JSON.parse(JSON.stringify(u&&u.bg?u.bg:siteBg));bg.op=+e.target.value;saveBg(bg)};
+$('bgUrlBtn').onclick=()=>{const v=$('bgUrlInp').value.trim();if(!/^https?:\/\//i.test(v))return $('bgMsg').textContent='لینک باید با https:// یا http:// شروع شود.';saveBg({type:'url',value:v,op:+$('bgOpacity').value});toast('عکس پس‌زمینه اعمال شد')};
+$('bgFileInp').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>saveBg({type:'url',value:r.result,op:+$('bgOpacity').value});r.readAsText&&r.readAsDataURL(f);toast('در حال بارگذاری عکس...')};
+$('bgResetBtn').onclick=()=>saveBg({type:'preset',value:'sky',op:35});
+
+/* ---------- کاربران، ورود، پنل‌ها ---------- */
+let users=get('mj_users_v4',null);
+if(!users){
+ users=[{name:'مجتمع محمدی',username:'mojtaba',pass:'mojtab2026',mobile:'09120000000',city:'تهران',role:'admin',joined:new Date().toLocaleDateString('fa-IR'),cards:[],bg:null}];
+ set('mj_users_v4',users);
+}
+let session=get('mj_session_v4',null);
+let inbox=get('mj_inbox_v4',[]);
+let progress=get('mj_progress_v4',{});
+const curUser=()=>users.find(u=>u.username===session)||null;
+const roleFa=r=>r==='admin'?'👑 مدیر سایت':r==='teacher'?'👩‍🏫 معلم':'🎒 دانش‌آموز';
+const roleBadge=r=>r==='admin'?'<span class="badge b-admin">مدیر</span>':r==='teacher'?'<span class="badge b-teach">معلم</span>':'<span class="badge b-stu">دانش‌آموز</span>';
+
+function engPct(un){const a=progress[un+'_en_t1']||[];return Math.round(a.filter(Boolean).length/6*100)}
+function renderAuth(apply=true){
+ const u=curUser();
+ $('userBtn').textContent=u?('👤 '+u.name):'👤 ورود / پنل من';
+ $('drawerRole').textContent=u?(u.name+' — '+roleFa(u.role)):'مهمان';
+ $('sideRoleBox').innerHTML=u?('وارد شده: <b>'+esc(u.name)+'</b><br>'+roleFa(u.role)+'<br>📱 '+esc(u.mobile||'—')):'وارد نشده‌اید.';
+ $('homeName').textContent=u?u.name:'دوست عزیز';
+ $('authBox').classList.toggle('hide',!!u);
+ $('sessionBar').classList.toggle('hide',!u);
+ $('studentPanel').classList.toggle('hide',!(u&&u.role!=='admin'));
+ $('adminPanel').classList.toggle('hide',!(u&&u.role==='admin'));
+ $('bgOwnerLbl').textContent=u?('پس‌زمینه شخصی: '+u.name):'حالت مهمان: پیش‌فرض سایت';
+ if(u){
+   $('sessionTxt').textContent='سلام '+u.name+' ✋ — '+roleFa(u.role);
+   $('sessionSub').textContent='نام کاربری: '+u.username+' | موبایل: '+(u.mobile||'ثبت نشده')+' | شهر: '+(u.city||'—');
+   if(u.role!=='admin'){
+     $('stuName').textContent=u.name;$('myName').value=u.name;$('myMobile').value=u.mobile||'';$('myCity').value=u.city||'';
+     $('myInfoOut').textContent='نام کاربری: '+u.username+'\nنقش: '+roleFa(u.role)+'\nعضویت: '+(u.joined||'—');
+     renderMyCards();renderMyCourses();
+   }else renderAdmin();
+   if(apply)applyBg(u.bg||siteBg);
+ }else if(apply)applyBg(siteBg);
+ $('statUsers').textContent=faNum(users.length);
+ $('statInbox').textContent=faNum(inbox.filter(m=>m.status==='pending').length);
+ renderTermStatus();
+}
+$('registerBtn').onclick=()=>{
+ const name=normName($('regName').value),mobile=toEn($('regMobile').value),un=$('regUser').value.trim(),pw=$('regPass').value;
+ if(!name)return $('regMsg').textContent='❌ نام کامل را بنویسید.';
+ if(!validMobile(mobile))return $('regMsg').textContent='❌ شماره موبایل درست نیست؛ مثال: 09123456789';
+ if(un.length<3)return $('regMsg').textContent='❌ نام کاربری حداقل ۳ حرف باشد.';
+ if(pw.length<4)return $('regMsg').textContent='❌ رمز عبور حداقل ۴ حرف باشد.';
+ if(users.some(x=>x.username===un))return $('regMsg').textContent='❌ این نام کاربری قبلاً ثبت شده است.';
+ if(users.some(x=>toEn(x.mobile)===mobile))return $('regMsg').textContent='❌ با این شماره موبایل قبلاً حساب ساخته شده است؛ وارد شوید.';
+ const role=name==='مجتمع محمدی'?'admin':$('regRole').value;
+ users.push({name,username:un,pass:pw,mobile,city:$('regCity').value.trim()||'—',role,joined:new Date().toLocaleDateString('fa-IR'),cards:[],bg:JSON.parse(JSON.stringify(siteBg))});
+ set('mj_users_v4',users);session=un;set('mj_session_v4',session);
+ renderAuth();renderLang();toast(role==='admin'?'به‌عنوان مدیر سایت خوش آمدید 👑':'حساب شما ساخته شد 🎉');
+};
+$('loginBtn').onclick=()=>{
+ const idRaw=$('loginUser').value.trim(),id=toEn(idRaw),pw=$('loginPass').value;
+ const u=users.find(x=>x.username===idRaw||toEn(x.mobile)===id);
+ if(!u||u.pass!==pw)return $('loginMsg').textContent='❌ نام کاربری/موبایل یا رمز نادرست است.';
+ session=u.username;set('mj_session_v4',session);renderAuth();renderLang();toast('خوش آمدید '+u.name);
+};
+$('logoutBtn').onclick=()=>{session=null;set('mj_session_v4',null);renderAuth();toast('با موفقیت خارج شدید.')};
+$('saveMyBtn').onclick=()=>{
+ const u=curUser();if(!u)return;
+ const name=normName($('myName').value),mobile=toEn($('myMobile').value);
+ if(!name||!validMobile(mobile))return toast('نام و شماره موبایل درست را وارد کنید.');
+ if(users.some(x=>x.username!==u.username&&toEn(x.mobile)===mobile))return toast('این شماره موبایل برای کاربر دیگری است.');
+ u.name=name;u.mobile=mobile;u.city=$('myCity').value.trim();
+ if(normName(u.name)==='مجتمع محمدی')u.role='admin';
+ set('mj_users_v4',users);renderAuth();toast('پروفایل ذخیره شد ✅');
+};
+
+/* پنل دانش‌آموز */
+function renderMyCards(){const u=curUser();if(!u)return;$('myCards').innerHTML=u.cards&&u.cards.length?u.cards.map(c=>'<div class="mb"><b>'+esc(c.lang)+' — '+esc(c.term)+'</b> | نمره کل: <b>'+c.avg+'</b> '+(c.avg>=12?'✅ قبول':'⚠️ نیاز به تلاش بیشتر')+'<br><span class="muted">شنیداری '+c.s.l+'، گفتاری '+c.s.sp+'، خواندن '+c.s.r+'، نوشتن '+c.s.w+'</span>'+(c.comment?'<br>نظر مدیریت: '+esc(c.comment):'')+'<br><span class="xs muted">'+esc(c.date)+'</span></div>').join(''):'کارنامه‌ای صادر نشده است.'}
+function renderMyCourses(){const u=curUser();if(!u)return;const p={en:engPct(u.username)};$('myCourses').innerHTML='🇬🇧 انگلیسی ترم ۱: <b>'+faNum(p.en)+'٪</b> پیشرفت<br>درخواست کارنامه: '+lastReqText(u.username,'en')+'<br><span class="muted">برای تکمیل دوره به بخش آموزش زبان بروید.</span>'}
+function lastReqText(un,code){const m=[...inbox].reverse().find(x=>x.username===un&&x.langCode===code);return m?(m.status==='done'?'انجام شده ✅':'در انتظار صدور کارنامه ⏳'):'ثبت نشده'}
+
+/* پنل مدیر */
+function renderAdmin(){
+ const q=toEn($('userSearch')?$('userSearch').value:'').toLowerCase();
+ const list=users.filter(u=>!q||(u.name+' '+u.username+' '+(u.mobile||'')+' '+(u.city||'')).toLowerCase().includes(q));
+ $('usersCountLbl').textContent=faNum(users.length);
+ $('usersTbody').innerHTML=list.map(u=>'<tr><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.username)+'</td><td><b dir="ltr">'+esc(u.mobile||'—')+'</b></td><td>'+esc(u.city||'—')+'</td><td>'+roleBadge(u.role)+'</td><td>'+esc(u.joined||'—')+'</td><td>'+faNum(engPct(u.username))+'٪</td><td>'+faNum((u.cards||[]).length)+'</td><td>'+(u.role==='admin'?'<span class="chip">مالک سایت 👑</span>':'<button class="btn btn-sm btn-danger" onclick="window.__delUser(\''+esc(u.username)+'\')">حذف کاربر</button>')+'</td></tr>').join('')||'<tr><td colspan="9">کاربری با این جستجو پیدا نشد.</td></tr>';
+ const students=users.filter(u=>u.role!=='admin');
+ $('cardStudent').innerHTML=students.length?students.map(u=>'<option value="'+esc(u.username)+'">'+esc(u.name)+' ('+esc(u.mobile||u.username)+')</option>').join(''):'<option value="">دانش‌آموزی ثبت نشده</option>';
+ $('adminInbox').innerHTML=inbox.length?inbox.map((m,i)=>'<div class="between mb"><span>'+(m.status==='done'?'✅':'⏳')+' <b>'+esc(m.studentName)+'</b> ('+esc(m.studentMobile||'')+') — '+esc(m.lang)+' '+esc(m.term)+'<br><span class="muted xs">'+esc(m.date)+'</span></span>'+(m.status==='pending'?'<button class="btn btn-sm btn-p" onclick="window.__doneMsg('+i+')">کارنامه صادر شد</button>':'<span class="chip">انجام شده</span>')+'</div>').join(''):'پیامی نیست؛ وقتی دانش‌آموز ترم را تمام کند اینجا می‌آید.';
+}
+window.__delUser=un=>{if(!confirm('این کاربر حذف شود؟'))return;users=users.filter(x=>x.username!==un);set('mj_users_v4',users);renderAdmin();renderAuth(false);toast('کاربر حذف شد')};
+window.__doneMsg=i=>{inbox[i].status='done';set('mj_inbox_v4',inbox);renderAdmin();renderAuth(false)};
+if($('userSearch'))$('userSearch').addEventListener('input',renderAdmin);
+$('exportUsersBtn').onclick=()=>{const blob=new Blob([JSON.stringify(users.map(u=>({name:u.name,username:u.username,mobile:u.mobile,city:u.city,role:u.role,joined:u.joined,cards:u.cards})),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mojtab-users.json';a.click();toast('خروجی کاربران دانلود شد')};
+$('issueCardBtn').onclick=()=>{
+ const un=$('cardStudent').value;if(!un)return toast('دانش‌آموزی انتخاب کنید.');
+ const nums=[$('scListen').value,$('scSpeak').value,$('scRead').value,$('scWrite').value].map(Number);
+ if(nums.some(x=>isNaN(x)||x<0||x>20))return $('cardMsg').textContent='❌ هر چهار نمره را بین ۰ تا ۲۰ وارد کنید.';
+ const stu=users.find(u=>u.username===un);if(!stu)return;
+ stu.cards=stu.cards||[];const avg=+((nums.reduce((a,b)=>a+b,0)/4).toFixed(2));
+ stu.cards.unshift({lang:$('cardLang').value,term:$('cardTerm').value,s:{l:nums[0],sp:nums[1],r:nums[2],w:nums[3]},avg,comment:$('cardComment').value.trim(),date:new Date().toLocaleDateString('fa-IR')});
+ set('mj_users_v4',users);
+ inbox.forEach(m=>{if(m.username===un&&m.status==='pending')m.status='done'});set('mj_inbox_v4',inbox);
+ $('cardMsg').textContent='✅ کارنامه '+stu.name+' با نمره کل '+avg+' صادر شد و در پنل او قرار گرفت.';
+ renderAdmin();renderAuth(false);toast('کارنامه صادر شد 📜');
+};
+
+/* ---------- آموزش زبان ---------- */
+const langInfo={
+ en:{label:'انگلیسی',words:[['Hello','سلام'],['Knowledge','دانش'],['Future','آینده'],['School','مدرسه']],lessons:['واژگان پایه و سلام کردن','اعداد و رنگ‌ها','خانواده و خانه','مدرسه و کلاس درس','زمان حال ساده','آزمون پایان ترم ۱']},
+ ar:{label:'عربی',words:[['مرحباً','سلام'],['كتاب','کتاب'],['علم','علم/دانش'],['مدرسة','مدرسه']],lessons:['سلام و احوال‌پرسی','واژگان مدرسه','اعداد عربی','جملات ساده','خواندن متن کوتاه','آزمون پایان ترم ۱']},
+ fr:{label:'فرانسوی',words:[['Bonjour','سلام'],['Merci','ممنون'],['Livre','کتاب'],['École','مدرسه']],lessons:['سلام و معرفی','واژگان پایه','اعداد و رنگ‌ها','خانواده','جملات روزانه','آزمون پایان ترم ۱']},
+ de:{label:'آلمانی',words:[['Hallo','سلام'],['Danke','ممنون'],['Buch','کتاب'],['Schule','مدرسه']],lessons:['سلام و معرفی','واژگان پایه','اعداد و رنگ‌ها','خانواده','جملات روزانه','آزمون پایان ترم ۱']}
+};
+let curLang='en',fcIdx=0;
+function getProg(un){return progress[(un||'guest')+'_'+curLang+'_t1']||[]}
+function renderLang(){
+ const u=curUser(),key=u?u.username:'guest',done=getProg(key);
+ $('lessonList').innerHTML=langInfo[curLang].lessons.map((L,i)=>'<label class="lesson"><input type="checkbox" data-lesson="'+i+'" '+(done[i]?'checked':'')+'><span>'+(i+1)+'. '+esc(L)+'</span></label>').join('');
+ document.querySelectorAll('[data-lesson]').forEach(cb=>cb.onchange=()=>{const a=getProg(key);a[+cb.dataset.lesson]=cb.checked;progress[key+'_'+curLang+'_t1']=a;set('mj_progress_v4',progress);renderLang()});
+ const pct=Math.round(done.filter(Boolean).length/langInfo[curLang].lessons.length*100);
+ $('termBar').style.width=pct+'%';$('termPct').textContent='پیشرفت '+langInfo[curLang].label+' ترم ۱: '+faNum(pct)+'٪';
+ $('finishTermBtn').disabled=pct<100;
+ const w=langInfo[curLang].words[fcIdx%langInfo[curLang].words.length];
+ $('fcWord').textContent=w[0];$('fcMean').textContent='معنی: '+w[1];
+ renderTermStatus();
+}
+function renderTermStatus(){const u=curUser();if(!u){$('termStatus').textContent='برای اعلام پایان ترم ابتدا وارد شوید تا پیام به حساب شما وصل شود.';return}
+ const m=[...inbox].reverse().find(x=>x.username===u.username&&x.langCode===curLang);
+ $('termStatus').textContent=m?('وضعیت درخواست کارنامه '+langInfo[curLang].label+': '+(m.status==='done'?'انجام شده — کارنامه در پنل شما آمده است.':'ثبت شده؛ در انتظار صدور کارنامه توسط مدیریت.')):'هنوز درخواستی ثبت نشده است.'}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{curLang=b.dataset.lang;fcIdx=0;document.querySelectorAll('[data-lang]').forEach(x=>x.classList.toggle('active',x===b));renderLang()});
+$('fcScene').onclick=()=>{$('fcMean').textContent='معنی: '+langInfo[curLang].words[fcIdx%langInfo[curLang].words.length][1]};
+$('fcPrev').onclick=()=>{const n=langInfo[curLang].words.length;fcIdx=((fcIdx-1)%n+n)%n;renderLang()};
+$('fcNext').onclick=()=>{fcIdx++;renderLang()};
+$('fcSpeak').onclick=()=>{try{const u=new SpeechSynthesisUtterance(langInfo[curLang].words[fcIdx%langInfo[curLang].words.length][0]);u.lang={en:'en-US',ar:'ar-SA',fr:'fr-FR',de:'de-DE'}[curLang];speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('پخش صوتی پشتیبانی نمی‌شود.')}};
+$('finishTermBtn').onclick=()=>{
+ const u=curUser();if(!u)return toast('ابتدا وارد پنل شوید.');
+ if(inbox.some(m=>m.username===u.username&&m.langCode===curLang&&m.status==='pending'))return toast('درخواست شما قبلاً ثبت شده است.');
+ inbox.unshift({username:u.username,studentName:u.name,studentMobile:u.mobile||'',lang:langInfo[curLang].label,langCode:curLang,term:'ترم ۱',date:new Date().toLocaleDateString('fa-IR'),status:'pending'});
+ set('mj_inbox_v4',inbox);renderTermStatus();renderAuth(false);toast('پیام پایان ترم برای مدیریت ثبت شد ✅');
+};
+
+/* ---------- کلاس آنلاین ---------- */
+let localStream=null,inStream=null,micCtx=null,micAnalyser=null,inAnalyser=null,recorder=null,recChunks=[],facing='user',classSec=0,classTimer=null;
+const setSt=(id,t)=>$(id).textContent=t;
+const audioC=did=>({deviceId:did?{exact:did}:undefined,echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1,sampleRate:{ideal:48000}});
+const videoC=did=>did?{deviceId:{exact:did},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}:{facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}};
+async function refreshDevices(){try{const devs=await navigator.mediaDevices.enumerateDevices();const fill=(id,list,lb)=>{const s=$(id),v=s.value;s.innerHTML=list.length?list.map((d,i)=>'<option value="'+esc(d.deviceId)+'">'+esc(d.label||lb+' '+(i+1))+'</option>').join(''):'<option value="">ابزار پیش‌فرض دستگاه</option>';if(v)s.value=v};fill('camSel',devs.filter(d=>d.kind==='videoinput'),'دوربین');fill('micSel',devs.filter(d=>d.kind==='audioinput'),'میکروفون');fill('spkSel',devs.filter(d=>d.kind==='audiooutput'),'بلندگو / هدفون');$('devNote').textContent='فهرست ابزارها به‌روز شد. اگر نام‌ها خالی‌اند، یک بار دوربین یا میکروفون را روشن کنید.'}catch(e){$('devNote').textContent='خواندن ابزارها ممکن نشد؛ سایت باید روی https باشد.'}}
+function startMicMeter(s){try{micAnalyser=null;micCtx=micCtx||new(window.AudioContext||window.webkitAudioContext)();const src=micCtx.createMediaStreamSource(s);micAnalyser=micCtx.createAnalyser();micAnalyser.fftSize=256;src.connect(micAnalyser);const data=new Uint8Array(micAnalyser.frequencyBinCount);const loop=()=>{if(!micAnalyser)return;micAnalyser.getByteTimeDomainData(data);let sum=0;for(const v of data)sum+=(v-128)**2;$('micMeter').style.width=Math.min(100,Math.sqrt(sum/data.length)*3.2)+'%';requestAnimationFrame(loop)};loop()}catch(e){}}
+function ensureStream(){if(!localStream)localStream=new MediaStream();$('localVideo').srcObject=localStream;return localStream}
+async function startCam(){try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw 0;const s=await navigator.mediaDevices.getUserMedia({video:videoC($('camSel').value),audio:false});const st=ensureStream();st.getVideoTracks().forEach(t=>t.stop());s.getVideoTracks().forEach(t=>st.addTrack(t));const q=s.getVideoTracks()[0].getSettings();setSt('stCam','روشن');setSt('stQ',(q.width||'?')+'×'+(q.height||'?')+' • '+Math.round(q.frameRate||0)+'fps');await refreshDevices();$('devNote').textContent='✅ دوربین روشن شد؛ کیفیت واقعی بالای صفحه نمایش داده می‌شود.'}catch(e){$('devNote').textContent='❌ دوربین باز نشد. مجوز Camera را در قفل کنار آدرس بدهید و صفحه را تازه کنید.';setSt('stCam','خطا')}}
+async function startMic(){try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw 0;const s=await navigator.mediaDevices.getUserMedia({video:false,audio:audioC($('micSel').value)});const st=ensureStream();st.getAudioTracks().forEach(t=>t.stop());s.getAudioTracks().forEach(t=>st.addTrack(t));setSt('stMic','روشن');startMicMeter(st);await refreshDevices();$('devNote').textContent='✅ میکروفون روشن شد (حذف اکو + نویز). حالا تست ۴ ثانیه‌ای را بگیرید.'}catch(e){$('devNote').textContent='❌ میکروفون باز نشد. مجوز Microphone را بررسی کنید.';setSt('stMic','خطا')}}
+$('refreshDevBtn').onclick=refreshDevices;$('camBtn').onclick=startCam;$('micBtn').onclick=startMic;
+$('flipBtn').onclick=()=>{facing=facing==='user'?'environment':'user';toast('حالت دوربین: '+(facing==='user'?'جلو':'عقب تبلت'));startCam()};
+$('screenBtn').onclick=async()=>{try{const s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});$('localVideo').srcObject=s;setSt('stQ','اشتراک صفحه فعال');toast('اشتراک صفحه فعال شد')}catch(e){toast('اشتراک صفحه در این مرورگر در دسترس نیست.')}};
+$('timerBtn').onclick=()=>{if(classTimer){clearInterval(classTimer);classTimer=null;$('timerBtn').textContent='⏱ تایمر کلاس'}else{classTimer=setInterval(()=>{classSec++;$('classTimer').textContent='⏱ '+String(Math.floor(classSec/60)).padStart(2,'0')+':'+String(classSec%60).padStart(2,'0')},1000);$('timerBtn').textContent='⏸ توقف تایمر'}};
+$('micGain').oninput=e=>$('micGainVal').textContent=e.target.value+'x تقویت میکروفون';
+$('inGain').oninput=e=>{$('inGainVal').textContent=e.target.value+'x تقویت‌شده';if(window.__inGain)__inGain.gain.value=+e.target.value};
+$('micTestBtn').onclick=async()=>{if(!localStream||!localStream.getAudioTracks().length)await startMic();if(!localStream||!localStream.getAudioTracks().length)return;try{recorder=new MediaRecorder(new MediaStream(localStream.getAudioTracks()));recChunks=[];recorder.ondataavailable=e=>recChunks.push(e.data);recorder.onstop=()=>{const b=new Blob(recChunks,{type:recorder.mimeType||'audio/webm'});const a=$('micTestPlayer');a.src=URL.createObjectURL(b);a.classList.remove('hide');a.play().catch(()=>{});toast('ضبط تست تمام شد؛ پخش کنید و گوش کنید 🎧')};recorder.start();toast('۴ ثانیه حرف بزنید...');setTimeout(()=>recorder.state!=='inactive'&&recorder.stop(),4000)}catch(e){toast('ضبط تست ممکن نشد؛ مجوز میکروفون را بررسی کنید.')}};
+$('spkTestBtn').onclick=()=>{try{const C=new(window.AudioContext||window.webkitAudioContext)();const o=C.createOscillator(),g=C.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(C.destination);o.start();setTimeout(()=>{o.stop();C.close()},700);toast('صدای تست پخش شد؛ اگر نشنیدید بلندگو/هدفون را عوض کنید.')}catch(e){toast('تست بلندگو ممکن نشد.')}};
+$('inBtn').onclick=async()=>{try{inStream=await navigator.mediaDevices.getUserMedia({audio:audioC($('micSel').value)});$('remoteAudio').srcObject=inStream;const ctx=new(window.AudioContext||window.webkitAudioContext)();const src=ctx.createMediaStreamSource(inStream);const gain=ctx.createGain();gain.gain.value=+$('inGain').value;const dest=ctx.createMediaStreamDestination();src.connect(gain);gain.connect(dest);const out=new Audio();out.srcObject=dest.stream;out.play().catch(()=>{});window.__inGain=gain;inAnalyser=ctx.createAnalyser();inAnalyser.fftSize=256;src.connect(inAnalyser);const data=new Uint8Array(inAnalyser.frequencyBinCount);const loop=()=>{if(!inAnalyser)return;inAnalyser.getByteTimeDomainData(data);let s=0;for(const v of data)s+=(v-128)**2;$('inMeter').style.width=Math.min(100,Math.sqrt(s/data.length)*3.2)+'%';requestAnimationFrame(loop)};loop();setSt('stIn','وصل')}catch(e){$('devNote').textContent='❌ صدای ورودی باز نشد؛ مجوز میکروفون را بررسی کنید.';setSt('stIn','خطا')}};
+$('inStopBtn').onclick=()=>{if(inStream)inStream.getTracks().forEach(t=>t.stop());inStream=null;inAnalyser=null;$('inMeter').style.width='0%';setSt('stIn','قطع')};
+$('handBtn').onclick=()=>{const up=$('handChip').textContent.includes('پایین');$('handChip').textContent=up?'دست بالا ✋':'دست پایین';toast(up?'دست شما بالا رفت':'دست پایین آمد')};
+document.querySelectorAll('[data-react]').forEach(b=>b.onclick=()=>{const d=document.createElement('div');d.textContent=b.dataset.react;d.style.cssText='position:fixed;bottom:110px;left:'+(20+Math.random()*55)+'vw;font-size:2rem;z-index:120;transition:2s;opacity:1';document.body.appendChild(d);requestAnimationFrame(()=>{d.style.transform='translateY(-220px)';d.style.opacity='0'});setTimeout(()=>d.remove(),2100)});
+function sendChat(){const t=$('chatInp').value.trim();if(!t)return;const u=curUser();const d=document.createElement('div');d.className='msg mine';d.innerHTML='<b>'+esc(u?u.name:'شما')+':</b> '+esc(t);$('chatBox').appendChild(d);$('chatBox').scrollTop=1e9;$('chatInp').value=''}
+$('chatSend').onclick=sendChat;$('chatInp').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
+$('recBtn').onclick=()=>{if(recorder&&recorder.state==='recording'){recorder.stop();$('recBtn').textContent='⏺ ضبط کلاس';return}try{if(!localStream||!localStream.getTracks().length)throw 0;recorder=new MediaRecorder(localStream);recChunks=[];recorder.ondataavailable=e=>recChunks.push(e.data);recorder.onstop=()=>{const b=new Blob(recChunks,{type:recorder.mimeType||'video/webm'});const a=$('recDl');a.href=URL.createObjectURL(b);a.download='mojtab-class.webm';a.classList.remove('hide')};recorder.start();$('recBtn').textContent='⏹ توقف ضبط';toast('ضبط کلاس شروع شد')}catch(e){toast('برای ضبط اول دوربین یا میکروفون را روشن کنید.')}};
+(()=>{const cv=$('wb'),ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);let down=false;const pt=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}};cv.addEventListener('pointerdown',e=>{down=true;const p=pt(e);ctx.beginPath();ctx.moveTo(p.x,p.y);try{cv.setPointerCapture(e.pointerId)}catch(err){}});cv.addEventListener('pointermove',e=>{if(!down)return;const p=pt(e);ctx.strokeStyle=$('wbColor').value;ctx.lineWidth=4;ctx.lineCap='round';ctx.lineTo(p.x,p.y);ctx.stroke()});['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>down=false));$('wbClear').onclick=()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height)};$('wbDl').onclick=()=>{const a=document.createElement('a');a.download='whiteboard.png';a.href=cv.toDataURL();a.click()}})();
+
+/* ابزارها و آکادمی و مارکت */
+let pomoSec=1500,pomoId=null;
+function renderTodos(){const l=get('mj_todos_v4',[{text:'مرور درس امروز',done:false}]);$('todoList').innerHTML=l.map((t,i)=>'<div class="between mb"><span style="cursor:pointer;'+(t.done?'text-decoration:line-through;opacity:.6':'')+'" onclick="window.__togTodo('+i+')">'+(t.done?'✅':'⬜')+' '+esc(t.text)+'</span><button class="btn btn-sm btn-danger" onclick="window.__delTodo('+i+')">×</button></div>').join('')||'خالی است.'}
+window.__togTodo=i=>{const l=get('mj_todos_v4',[]);l[i].done=!l[i].done;set('mj_todos_v4',l);renderTodos()};
+window.__delTodo=i=>{const l=get('mj_todos_v4',[]);l.splice(i,1);set('mj_todos_v4',l);renderTodos()};
+$('todoAdd').onclick=()=>{const t=$('todoInp').value.trim();if(!t)return;const l=get('mj_todos_v4',[]);l.unshift({text:t,done:false});set('mj_todos_v4',l);$('todoInp').value='';renderTodos()};
+function renderGym(){const l=get('mj_gym_v4',[]);$('gymList').innerHTML=l.map((g,i)=>'<div class="between mb"><span>🏋️ '+esc(g)+'</span><button class="btn btn-sm btn-danger" onclick="window.__delGym('+i+')">×</button></div>').join('')||'تمرینی ثبت نشده.'}
+window.__delGym=i=>{const l=get('mj_gym_v4',[]);l.splice(i,1);set('mj_gym_v4',l);renderGym()};
+$('gymAdd').onclick=()=>{const t=$('gymInp').value.trim();if(!t)return;const l=get('mj_gym_v4',[]);l.unshift(t);set('mj_gym_v4',l);$('gymInp').value='';renderGym()};
+$('pomoStart').onclick=()=>{if(pomoId)return;pomoId=setInterval(()=>{if(pomoSec>0){pomoSec--;$('pomo').textContent=String(Math.floor(pomoSec/60)).padStart(2,'0')+':'+String(pomoSec%60).padStart(2,'0')}else{clearInterval(pomoId);pomoId=null;toast('پومودورو تمام شد!')}},1000)};
+$('pomoReset').onclick=()=>{clearInterval(pomoId);pomoId=null;pomoSec=1500;$('pomo').textContent='25:00'};
+(()=>{let h='<div class="between bold mb"><span>×</span>'+Array.from({length:10},(_,i)=>'<span>'+(i+1)+'</span>').join('')+'</div>';for(let r=1;r<=10;r++){h+='<div class="between mb"><span class="bold">'+r+'</span>'+Array.from({length:10},(_,i)=>'<span style="cursor:pointer" onclick="document.getElementById(\'multOut\').textContent=\''+r+' × '+(i+1)+' = '+(r*(i+1))+'\'">'+(r*(i+1))+'</span>').join('')+'</div>'}$('multGrid').innerHTML=h})();
+$('calcBtn').onclick=()=>{try{const raw=$('calcInp').value.trim();const safe=raw.replace(/sqrt\(/g,'Math.sqrt(').replace(/[^0-9+\-*/().Mathsqrt\s]/g,'');$('calcOut').textContent=raw+' = '+Function('"use strict";return('+safe+')')()}catch(e){$('calcOut').textContent='عبارت نامعتبر است.'}};
+$('eqBtn').onclick=()=>{const a=+$('eqA').value,b=+$('eqB').value,c=+$('eqC').value;$('eqOut').textContent=!a?'a نباید صفر باشد.':a+'x + ('+b+') = '+c+'\n'+a+'x = '+(c-b)+'\nx = '+((c-b)/a)+' ✅'};
+function renderMarket(){const apps=get('mj_market_v4',[{name:'MOJTAB Academy',desc:'آکادمی کامل'},{name:'Language Studio',desc:'۴ زبان زنده'}]);$('mktGrid').innerHTML=apps.map(a=>'<div class="card"><b>'+esc(a.name)+'</b><p class="xs muted">'+esc(a.desc)+'</p><button class="btn btn-sm btn-p" onclick="toast(\'برنامه آماده اجراست\')">اجرا</button></div>').join('')}
+$('mktAdd').onclick=()=>{const n=$('mktName').value.trim();if(!n)return;const apps=get('mj_market_v4',[]);apps.unshift({name:n,desc:'برنامه جدید'});set('mj_market_v4',apps);$('mktName').value='';renderMarket()};
+
+
+/* ---------- V3 interactive device lab ---------- */
+const iosApps=[['Messages','💬'],['Calendar','📅'],['Photos','🌻'],['Camera','📷'],['Videos','🎬'],['Maps','🗺️'],['Weather','☀️'],['Passbook','🎫'],['Notes','🗒️'],['Reminders','☑️'],['Clock','🕒'],['Stocks','📈'],['Newsstand','📰'],['iTunes','🎵'],['App Store','🅰️'],['Game Center','🎮'],['Settings','⚙️']];
+const deviceCatalog=[['ماشین‌حساب','🧮'],['بازی دوز','🎮'],['دفترچه یادداشت','📝'],['گالری','🖼️'],['موزیک پلیر','🎵'],['آب‌وهوا','☀️'],['تقویم','📅'],['مرورگر نمایشی','🌐']];
+const installedPhone=new Set(['Messages','Calendar','Photos','Camera','Videos','Maps','Weather','Notes','Clock','App Store','Phone','Safari','Music']);
+const installedLaptop=new Set(['فایل‌ها','مرورگر','یادداشت','گالری','تقویم','موزیک','تنظیمات','بازی‌ها']);
+function gameMarkup(prefix){return '<div class="center"><h3>🎮 بازی دوز</h3><p class="xs">نوبت: <b id="'+prefix+'Turn">X</b></p><div id="'+prefix+'Board" style="display:grid;grid-template-columns:repeat(3,76px);gap:6px;justify-content:center;margin:15px auto"></div><button class="btn btn-sm" id="'+prefix+'Reset">شروع دوباره</button><p id="'+prefix+'Result" class="mt"></p></div>'}
+function launchPhoneApp(name,emoji){
+  $('iphoneHomeScreen').style.display='none';$('iosAppView').classList.add('active');$('iosAppTitle').textContent=name;
+  if(name==='بازی دوز'){$('iosAppContent').innerHTML=gameMarkup('phoneGame');startTicTacToe('phoneGame')}
+  else if(name==='App Store'){$('iosAppContent').innerHTML='<h3> App Store</h3><p>برنامه‌ها را برای همین آیفون نصب کنید.</p><div class="grid g2">'+deviceCatalog.map(a=>'<div class="store-app"><b>'+a[1]+' '+esc(a[0])+'</b><button class="btn btn-sm btn-p" data-phone-install="'+esc(a[0])+'">نصب روی آیفون</button></div>').join('')+'</div>';document.querySelectorAll('[data-phone-install]').forEach(b=>b.onclick=()=>{installedPhone.add(b.dataset.phoneInstall);addPhoneIcon(b.dataset.phoneInstall);renderDeviceStores();toast('روی آیفون نصب شد')})}
+  else {$('iosAppContent').innerHTML='<div style="font-size:64px">'+emoji+'</div><h3>'+esc(name)+'</h3><p>برنامه '+esc(name)+' در آیفون شبیه‌سازی‌شده باز شد.</p><p class="xs muted">این برنامه فقط در محیط آیفون اجرا می‌شود.</p>'}
+  $('islandLabel').textContent=name;
+}
+function showIosHome(){$('iphoneHomeScreen').style.display='block';$('iosAppView').classList.remove('active');$('islandLabel').textContent='آماده'}
+function startTicTacToe(prefix){
+  let cells=Array(9).fill(''),turn='X',done=false;
+  const board=$(prefix+'Board'),turnEl=$(prefix+'Turn'),result=$(prefix+'Result');
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  function draw(){board.innerHTML=cells.map((v,i)=>'<button data-cell="'+i+'" style="height:76px;border:1px solid #94a3b8;border-radius:12px;background:#e2e8f0;color:#111827;font-size:30px;font-weight:900">'+v+'</button>').join('');board.querySelectorAll('[data-cell]').forEach(b=>b.onclick=()=>{const i=+b.dataset.cell;if(done||cells[i])return;cells[i]=turn;const win=wins.some(w=>w.every(k=>cells[k]===turn));if(win){done=true;result.textContent='🎉 برنده: '+turn}else if(cells.every(Boolean)){done=true;result.textContent='مساوی!'}else turn=turn==='X'?'O':'X';turnEl.textContent=turn;draw()})}
+  $(''+prefix+'Reset').onclick=()=>{cells=Array(9).fill('');turn='X';done=false;result.textContent='';turnEl.textContent=turn;draw()};draw();
+}
+$('iphoneIcons').innerHTML=iosApps.map(a=>'<button class="ios-icon" data-ios="'+esc(a[0])+'"><span>'+a[1]+'</span><small>'+esc(a[0])+'</small></button>').join('');
+$('iphoneDock').innerHTML=[['Phone','📞'],['Mail','✉️'],['Safari','🧭'],['Music','🎵']].map(a=>'<button class="ios-icon" data-ios="'+a[0]+'"><span>'+a[1]+'</span><small>'+a[0]+'</small></button>').join('');
+document.querySelectorAll('[data-ios]').forEach(b=>b.onclick=()=>{const a=iosApps.find(x=>x[0]===b.dataset.ios)||[b.dataset.ios,'📱'];launchPhoneApp(a[0],a[1])});
+$('iosBack').onclick=showIosHome;$('iphoneHome').onclick=showIosHome;
+$('iphoneFlip').onclick=()=>{$('iphoneShell').classList.toggle('flipped');$('iphoneFlip').textContent=$('iphoneShell').classList.contains('flipped')?'↩ نمای جلو':'🔄 پشت و رو'};
+function renderDeviceStores(){
+  $('phoneStore').innerHTML=deviceCatalog.map(a=>'<div class="store-app"><b>'+a[1]+' '+esc(a[0])+'</b><button class="btn btn-sm '+(installedPhone.has(a[0])?'':'btn-p')+'" data-install-phone="'+esc(a[0])+'">'+(installedPhone.has(a[0])?'نصب شده ✓':'نصب')+'</button></div>').join('');
+  $('laptopStore').innerHTML=deviceCatalog.map(a=>'<div class="store-app"><b>'+a[1]+' '+esc(a[0])+'</b><button class="btn btn-sm '+(installedLaptop.has(a[0])?'':'btn-p')+'" data-install-laptop="'+esc(a[0])+'">'+(installedLaptop.has(a[0])?'نصب شده ✓':'نصب')+'</button></div>').join('');
+  $('phoneInstalledCount').textContent=installedPhone.size+' برنامه نصب‌شده';$('laptopInstalledCount').textContent=installedLaptop.size+' برنامه نصب‌شده';
+  document.querySelectorAll('[data-install-phone]').forEach(b=>b.onclick=()=>{const name=b.dataset.installPhone;installedPhone.add(name);addPhoneIcon(name);renderDeviceStores();toast('برنامه فقط روی آیفون نصب شد')});
+  document.querySelectorAll('[data-install-laptop]').forEach(b=>b.onclick=()=>{const name=b.dataset.installLaptop;installedLaptop.add(name);addLaptopIcon(name);renderDeviceStores();toast('برنامه فقط روی لپ‌تاپ نصب شد')});
+}
+renderDeviceStores();
+function appEmoji(name){return (deviceCatalog.find(a=>a[0]===name)||['','📦'])[1]}
+function addPhoneIcon(name){
+  if(document.querySelector('[data-installed-phone="'+name.replace(/"/g,'&quot;')+'"]'))return;
+  const b=document.createElement('button');b.className='ios-icon';b.dataset.installedPhone=name;b.innerHTML='<span>'+appEmoji(name)+'</span><small>'+esc(name)+'</small>';
+  b.onclick=()=>launchPhoneApp(name,appEmoji(name));$('iphoneIcons').appendChild(b);
+}
+function addLaptopIcon(name){
+  if(document.querySelector('[data-installed-laptop="'+name.replace(/"/g,'&quot;')+'"]'))return;
+  const b=document.createElement('button');b.className='desk-icon';b.dataset.installedLaptop=name;b.innerHTML='<span>'+appEmoji(name)+'</span>'+esc(name);
+  b.onclick=()=>openLaptopApp(name);$('deskScreen').appendChild(b);
+}
+document.querySelectorAll('[data-deskapp]').forEach(b=>b.onclick=()=>openLaptopApp(b.dataset.deskapp));
+function openLaptopApp(name){
+ if(name==='بازی‌ها'){$('deskAppOutput').innerHTML=gameMarkup('laptopGame');startTicTacToe('laptopGame');return}
+ if(!installedLaptop.has(name)){toast('این برنامه روی لپ‌تاپ نصب نیست؛ از فروشگاه نصب کنید.');return}
+ $('deskAppOutput').innerHTML='<b>🗔 '+esc(name)+'</b><p class="xs">برنامه '+esc(name)+' در محیط لپ‌تاپ اجرا شد.</p><input class="inp mt" id="deskTextInput" placeholder="اینجا تایپ کنید…" style="background:white;color:#111"><p class="xs">صفحه‌کلید مجازی و کیبورد فیزیکی دستگاه در این کادر تایپ می‌کنند.</p>';
+}
+$('laptopPower').onclick=()=>{const closed=$('laptopWrap').classList.toggle('closed');$('laptopPower').textContent=closed?'⏻ باز کردن لپ‌تاپ':'⏻ بستن لپ‌تاپ';$('laptopState').textContent=closed?'لپ‌تاپ بسته است؛ سایر بخش‌های سایت همچنان فعال‌اند.':'لپ‌تاپ باز است؛ کیبورد، ترک‌پد و ماوس فعال‌اند.';};
+document.querySelectorAll('[data-device-tab]').forEach(btn=>btn.addEventListener('click',()=>{const phone=btn.dataset.deviceTab==='phone';$('phoneWorkspace').classList.toggle('device-active',phone);$('laptopWorkspace').classList.toggle('device-active',!phone);document.querySelectorAll('[data-device-tab]').forEach(b=>b.classList.toggle('btn-p',b===btn));}));
+
+const keyRows=['esc 1 2 3 4 5 6 7 8 9 0 - = ⌫','tab Q W E R T Y U I O P [ ] ↵','⇧ A S D F G H J K L ; ⇧','ctrl Z X C V B N M , . / alt','⌘ space ⌘'];
+$('laptopKeys').innerHTML=keyRows.map(row=>row.split(' ').map(k=>'<button type="button" data-key="'+esc(k)+'">'+(k==='space'?'␣':esc(k))+'</button>').join('')).join('');
+function typeOnDesk(key){const input=$('deskTextInput');if(!input)return;const s=input.selectionStart,e=input.selectionEnd,v=input.value;let next=v;if(key==='⌫')next=v.slice(0,Math.max(0,s-1))+v.slice(e);else if(key==='↵')next=v.slice(0,s)+'\n'+v.slice(e);else if(key==='space')next=v.slice(0,s)+' '+v.slice(e);else if(key.length===1)next=v.slice(0,s)+key+v.slice(e);input.value=next;const pos=key==='⌫'?Math.max(0,s-1):s+(key==='space'||key==='↵'?1:key.length);input.setSelectionRange(pos,pos);input.focus()}
+document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{const k=b.dataset.key;if(k==='⇧'||k==='ctrl'||k==='alt'||k==='⌘'||k==='esc'||k==='tab')return;typeOnDesk(k)});
+window.addEventListener('keydown',e=>{const input=$('deskTextInput');const active=$('laptopWorkspace')&&$('laptopWorkspace').classList.contains('device-active');if(active&&$('laptopWrap')&&!$('laptopWrap').classList.contains('closed')&&input&&document.activeElement!==input){if(e.key==='Backspace'){e.preventDefault();typeOnDesk('⌫')}else if(e.key==='Enter'){e.preventDefault();typeOnDesk('↵')}else if(e.key.length===1&&!e.ctrlKey&&!e.metaKey){e.preventDefault();typeOnDesk(e.key)}}});
+let deskPointerX=24,deskPointerY=24;
+function moveDeskPointer(x,y){const r=$('deskScreen').getBoundingClientRect();deskPointerX=Math.max(0,Math.min(r.width-15,x-r.left));deskPointerY=Math.max(0,Math.min(r.height-20,y-r.top));$('deskPointer').style.left=deskPointerX+'px';$('deskPointer').style.top=deskPointerY+'px'}
+function clickDeskPointer(){const el=document.elementFromPoint($('deskScreen').getBoundingClientRect().left+deskPointerX+5,$('deskScreen').getBoundingClientRect().top+deskPointerY+5);const app=el&&el.closest('[data-deskapp]');if(app)openLaptopApp(app.dataset.deskapp);else toast('نشانگر روی آیکون برنامه قرار دهید')}
+$('deskScreen').addEventListener('pointermove',e=>moveDeskPointer(e.clientX,e.clientY));
+let padLast=null;
+$('laptopTrackpad').addEventListener('pointerdown',e=>{padLast={x:e.clientX,y:e.clientY};e.currentTarget.setPointerCapture?.(e.pointerId)});
+$('laptopTrackpad').addEventListener('pointermove',e=>{if(!padLast)return;const r=$('deskScreen').getBoundingClientRect();moveDeskPointer(r.left+deskPointerX+(e.clientX-padLast.x)*1.8,r.top+deskPointerY+(e.clientY-padLast.y)*1.8);padLast={x:e.clientX,y:e.clientY}});
+$('laptopTrackpad').addEventListener('pointerup',()=>{padLast=null});
+$('laptopTrackpad').addEventListener('click',clickDeskPointer);
+$('laptopMouse').addEventListener('click',clickDeskPointer);
+let mouseLast=null;
+$('laptopMouse').addEventListener('pointerdown',e=>{mouseLast={x:e.clientX,y:e.clientY};e.currentTarget.setPointerCapture?.(e.pointerId)});
+$('laptopMouse').addEventListener('pointermove',e=>{if(!mouseLast)return;const r=$('deskScreen').getBoundingClientRect();moveDeskPointer(r.left+deskPointerX+(e.clientX-mouseLast.x)*2,r.top+deskPointerY+(e.clientY-mouseLast.y)*2);mouseLast={x:e.clientX,y:e.clientY}});
+$('laptopMouse').addEventListener('pointerup',()=>{mouseLast=null});
+
+document.querySelectorAll('[data-wall]').forEach(w=>w.onclick=()=>{const c=w.dataset.wall;const m={blue:'radial-gradient(ellipse at 60% 20%,#60a5fa,#172554 60%,#020617)',purple:'radial-gradient(ellipse at 50% 40%,#c4b5fd,#4c1d95 55%,#09090b)',orange:'repeating-linear-gradient(0deg,#070707,#070707 26px,#f97316 28px,#070707 44px)',red:'radial-gradient(circle at 30% 20%,#f97316,#7f1d1d 40%,#020617)'};$('iphoneWall').style.background=m[c];set('mj_iphone_wall_v1',c);toast('تصویر زمینه آیفون تغییر کرد')});
+const savedWall=get('mj_iphone_wall_v1','red');const wallEl=document.querySelector('[data-wall="'+savedWall+'"]');if(wallEl)wallEl.click();
+const cc=$('controlOverlay');function openCC(){cc.classList.add('open')}function closeCC(){cc.classList.remove('open')}$('showControlBtn').onclick=openCC;$('closeControl').onclick=closeCC;cc.addEventListener('click',e=>{if(e.target===cc)closeCC()});document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{b.classList.toggle('on');toast(b.dataset.toggle+' '+(b.classList.contains('on')?'روشن':'خاموش')+' شد')});
+let touchStartY=null;window.addEventListener('touchstart',e=>{if(e.touches.length===1)touchStartY=e.touches[0].clientY},{passive:true});window.addEventListener('touchend',e=>{if(touchStartY!==null){const dy=e.changedTouches[0].clientY-touchStartY;if(touchStartY<45&&dy>85)openCC();touchStartY=null}},{passive:true});window.addEventListener('keydown',e=>{if(e.key==='Escape')closeCC()});
+let djUrl=null;const dj=$('djAudio');$('djAudioFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(djUrl)URL.revokeObjectURL(djUrl);djUrl=URL.createObjectURL(f);dj.src=djUrl;$('djStatus').textContent='بارگذاری شد: '+f.name+' — آماده پخش';$('islandLabel').textContent='موزیک آماده'};
+$('djPlay').onclick=()=>{if(!dj.src){toast('ابتدا فایل صوتی انتخاب کنید');return}if(dj.paused){dj.play().then(()=>{document.querySelectorAll('.dj-platter').forEach(x=>x.classList.add('spin'));$('djStatus').textContent='در حال پخش';$('islandLabel').textContent='در حال پخش'}).catch(()=>toast('پخش فایل ممکن نشد'))}else dj.pause()};dj.onpause=()=>document.querySelectorAll('.dj-platter').forEach(x=>x.classList.remove('spin'));dj.onended=()=>{$('djStatus').textContent='پخش تمام شد';$('islandLabel').textContent='آماده'};$('djStop').onclick=()=>{dj.pause();dj.currentTime=0;$('djStatus').textContent='متوقف شد'};
+$('djVolA').oninput=e=>{dj.volume=+e.target.value};$('djVolB').oninput=e=>{dj.playbackRate=.85+(+e.target.value)*.3};$('djCross').oninput=e=>{const v=+e.target.value/100;dj.volume=Math.min(+ $('djVolA').value*(1-v)+ +$('djVolB').value*v,1)};
+document.querySelectorAll('[data-sound]').forEach(b=>b.onclick=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C){toast('مرورگر از صدای افکت پشتیبانی نمی‌کند');return}const c=new C(),o=c.createOscillator(),g=c.createGain();const f={beat:110,echo:440,rise:660,bass:65,laser:880,wow:330}[b.dataset.sound];o.type=b.dataset.sound==='laser'?'sawtooth':'sine';o.frequency.setValueAtTime(f,c.currentTime);if(b.dataset.sound==='rise')o.frequency.exponentialRampToValueAtTime(1200,c.currentTime+.45);g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.5);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.52);setTimeout(()=>c.close(),700);$('djStatus').textContent='افکت '+b.textContent+' اجرا شد'});
+
+renderAuth();renderLang();renderTodos();renderGym();renderMarket();refreshDevices();
+</script>
+</body>
+</html>
